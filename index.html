@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DATA SCIENCE DIGITAL LIBRARY</title>
+  <title>SkillSphere – Your Academic Learning Universe</title>
   
   <!-- Tailwind CSS & FontAwesome Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -128,13 +128,376 @@
     @media (prefers-reduced-motion: reduce) {
       .pdf-page-turn { animation-duration: 1ms; }
     }
+
+    :root {
+      --snowberry: #B784A7;
+      --glimmer: #F5E5A9;
+      --plum: #30283A;
+      --ivory: #FFF9F7;
+      --lavender: #EDE2EF;
+    }
+    body { background: var(--ivory) !important; }
+    body.data-science-active { background: linear-gradient(135deg, #FFF2BA 0%, #FFF8D9 100%) !important; }
+    #skillsphereHeader { background: rgba(48,40,58,.97); box-shadow: 0 8px 30px rgba(48,40,58,.18); }
+    .data-science-active #skillsphereHeader, .cloud-active #skillsphereHeader { display: none !important; }
+    .skillsphere-dropdown { display: none; }
+    .skillsphere-menu-item:hover > .skillsphere-dropdown,
+    .skillsphere-menu-item:focus-within > .skillsphere-dropdown,
+    .skillsphere-menu-item.open > .skillsphere-dropdown { display: block; }
+    .skillsphere-flyout { display: none; }
+    .skillsphere-subject:hover > .skillsphere-flyout,
+    .skillsphere-subject:focus-within > .skillsphere-flyout,
+    .skillsphere-subject.open > .skillsphere-flyout { display: block; }
+    #mobileSkillsphereMenu { display: none; }
+    #mobileSkillsphereMenu.open { display: block; }
+    .skill-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(48,40,58,.12); }
+    .skill-page:not(.active) { display: none; }
+    #experienceSelector > div { animation: landing-enter .75s ease both; }
+    .skill-page.active { animation: landing-enter .32s ease both; }
+    #experienceSelector > div { position: relative; z-index: 1; }
+    @keyframes landing-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .cloud-upload-list:empty::after { content: "No files uploaded yet."; display: block; grid-column: 1 / -1; padding: 1.25rem; border: 1px dashed #D5CFBA; border-radius: 1rem; color: #64748b; text-align: center; font-size: .875rem; }
+    @media (max-width: 767px) {
+      #desktopSkillsphereNav { display: none; }
+      #mobileMenuButton { display: inline-flex; }
+    }
     .library-list-button { width: 100%; text-align: left; }
     .library-list-button[aria-current="true"] { background: linear-gradient(135deg, #1E3A5F 0%, #2D5A8C 100%); color: #FFF2BA; }
     .library-list-button[aria-current="true"] .library-list-meta { color: #FFF2BA; opacity: .85; }
+    [hidden] { display: none !important; }
+    .experience-selector {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background-color: #6b8e23;
+      background-image: linear-gradient(110deg, rgba(28, 38, 19, .8), rgba(54, 73, 28, .52)), url("./assets/cloud-learning-background.png");
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .experience-selector #selectorTitle,
+    .experience-selector > div > div > p { color: #e3dac9; }
+    .experience-option {
+      width: min(100%, 34rem);
+      border: 1px solid #aab18b;
+      background: rgba(227, 218, 201, .96);
+      color: #536b2f;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .experience-option:hover { transform: translateY(-2px); border-color: #6b8e23; box-shadow: 0 16px 36px #17200c45; }
+    .experience-selector .text-slate-500 { color: #4d5540; }
+    .cloud-site { --cloud-cadet: #1d2951; --cloud-beige: #f5f5dc; --cloud-sand: #e7dec8; color: var(--cloud-cadet); background: var(--cloud-beige); min-height: 100vh; }
+    .cloud-site .cloud-nav { display: block; background: rgba(245, 245, 220, .96); border-color: #d5cfba; backdrop-filter: blur(12px); }
+    .cloud-site .cloud-nav nav a { min-width: 2.5rem; text-align: center; }
+    .cloud-site .cloud-nav nav { scrollbar-width: none; -ms-overflow-style: none; }
+    .cloud-site .cloud-nav nav::-webkit-scrollbar { display: none; }
+    .cloud-site .cloud-card { background: #fffdf5; border: 1px solid #e2dccb; box-shadow: 0 12px 30px #1d29510d; }
+    .cloud-site .cloud-section { scroll-margin-top: 6rem; }
+    .cloud-site .cloud-section:not(.active) { display: none !important; }
+    .cloud-feature-link { width: 100%; text-align: left; }
+    .cloud-feature-link[aria-current="page"] { background: #1d2951; color: #f5f5dc; }
+    .cloud-module-button { width: 100%; text-align: left; }
+    .cloud-module-button[aria-current="true"] { border-color: #1d2951; background: #1d2951; color: #f5f5dc; }
+    .cloud-module-button[aria-current="true"] .cloud-module-description { color: #e7dec8; }
+    .cloud-site .cloud-primary { background: var(--cloud-beige); color: var(--cloud-cadet); }
+    .cloud-site .cloud-primary:hover { background: var(--cloud-sand); }
+    .cloud-site .cloud-link { color: var(--cloud-cadet); }
+    .cloud-site .cloud-link:hover { color: #52623b; }
+    .cloud-site :focus-visible { outline: 3px solid var(--cloud-cadet); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .experience-option { transition: none; }
+      .experience-option:hover { transform: none; }
+      #experienceSelector > div, .skill-page.active { animation: none; }
+    }
+    @media (max-width: 1023px) {
+      .cloud-feature-nav { display: flex; overflow-x: auto; }
+      .cloud-feature-link { width: auto; flex: 0 0 auto; white-space: nowrap; }
+    }
   </style>
 </head>
-<body class="bg-[#FFF2BA] text-slate-800 font-sans pb-28 pt-20 custom-scrollbar">
+<body class="bg-[#FFF9F7] text-slate-800 font-sans pb-28 pt-20 custom-scrollbar">
 
+  <header id="skillsphereHeader" class="fixed inset-x-0 top-0 z-[90] h-16 text-white">
+    <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4">
+      <button type="button" onclick="showSkillHome()" class="flex items-center gap-3 text-left">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5E5A9]/40 bg-[#B784A7] text-[#30283A] shadow"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span><span class="block text-sm font-black tracking-wide">SkillSphere</span><span class="hidden text-[10px] text-[#F5E5A9] sm:block">Your Academic Learning Universe</span></span>
+      </button>
+      <nav id="desktopSkillsphereNav" class="hidden h-full items-center gap-2 md:flex" aria-label="Main navigation">
+        <button type="button" onclick="showSkillHome()" aria-label="Home" title="Home" class="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-white/10"><i class="fa-solid fa-house" aria-hidden="true"></i></button>
+        <div class="skillsphere-menu-item relative h-full flex items-center">
+          <button type="button" aria-label="Subjects" title="Subjects" aria-expanded="false" onclick="toggleSkillMenu(this)" class="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-white/10"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>
+          <div class="skillsphere-dropdown absolute right-0 top-14 w-64 rounded-2xl border border-[#EDE2EF] bg-white p-2 text-[#30283A] shadow-2xl">
+            <button type="button" onclick="openExperience('data-science')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-bold hover:bg-[#EDE2EF]"><i class="fa-solid fa-chart-line w-5 text-[#B784A7]" aria-hidden="true"></i>Data Science</button>
+            <button type="button" onclick="openExperience('cloud')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-bold hover:bg-[#EDE2EF]"><i class="fa-solid fa-cloud w-5 text-[#B784A7]" aria-hidden="true"></i>Cloud Computing</button>
+          </div>
+        </div>
+        <button type="button" onclick="showDataProfile()" aria-label="Profile" title="Profile" class="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-white/10"><i class="fa-solid fa-user" aria-hidden="true"></i></button>
+      </nav>
+      <button id="mobileMenuButton" type="button" onclick="toggleMobileMenu()" aria-label="Open navigation" title="Menu" class="hidden h-10 w-10 items-center justify-center rounded-xl border border-white/20" aria-expanded="false" aria-controls="mobileSkillsphereMenu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+    <div id="mobileSkillsphereMenu" class="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-[#30283A] px-4 py-3 md:hidden">
+      <button type="button" aria-label="Home" onclick="showSkillHome()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-semibold"><i class="fa-solid fa-house w-5" aria-hidden="true"></i>Home</button>
+      <details class="rounded-lg"><summary class="flex cursor-pointer items-center gap-3 px-3 py-3 text-sm font-semibold"><i class="fa-solid fa-book-open w-5" aria-hidden="true"></i>Subjects</summary>
+        <div class="space-y-1 pb-2 pl-8">
+          <button type="button" onclick="openExperience('data-science')" class="flex items-center gap-3 py-2 text-sm font-semibold"><i class="fa-solid fa-chart-line w-5 text-[#F5E5A9]" aria-hidden="true"></i>Data Science</button>
+          <button type="button" onclick="openExperience('cloud')" class="flex items-center gap-3 py-2 text-sm font-semibold"><i class="fa-solid fa-cloud w-5 text-[#F5E5A9]" aria-hidden="true"></i>Cloud Computing</button>
+        </div>
+      </details>
+      <button type="button" aria-label="Profile" onclick="showDataProfile()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-semibold"><i class="fa-solid fa-user w-5" aria-hidden="true"></i>Profile</button>
+    </div>
+  </header>
+
+  <section id="experienceSelector" class="fixed inset-0 z-[40] overflow-y-auto bg-[#FFF9F7] px-4 pb-12 pt-24" aria-labelledby="selectorTitle">
+    <div class="mx-auto max-w-7xl">
+    <div class="relative flex min-h-[calc(100vh-11rem)] items-center overflow-hidden rounded-[2rem] bg-[#030F3C] bg-cover bg-center px-6 py-10 text-white shadow-2xl sm:px-10 sm:py-14" style="background-image: linear-gradient(90deg, rgba(3, 15, 60, .94), rgba(3, 15, 60, .72) 58%, rgba(3, 15, 60, .24)), url('./assets/welcome-background.png')">
+      <div class="relative z-10 max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#F5E5A9]">Academic learning universe</p>
+        <h1 id="selectorTitle" class="mt-3 text-4xl font-black tracking-tight sm:text-6xl">Welcome to <span class="text-[#B784A7]">SkillSphere</span></h1>
+        <h2 class="mt-5 text-2xl font-bold text-[#F5E5A9] sm:text-3xl">Beyond Learning. Towards Excellence.</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-7 text-[#EDE2EF] sm:text-base">A world of knowledge, innovation, and endless opportunities — empowering you to turn your potential into achievement.</p>
+        <p class="mt-4 text-xs font-bold tracking-[0.2em] text-[#F5E5A9]">LEARN <span aria-hidden="true">•</span> INNOVATE <span aria-hidden="true">•</span> EXCEL</p>
+        <button type="button" onclick="openSubjectsMenu()" class="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#F5E5A9] px-5 py-3 text-sm font-bold text-[#30283A] shadow-lg">Explore Subjects <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <div id="cloudSite" class="cloud-site hidden">
+    <header class="cloud-nav sticky top-0 z-40 border-b">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center justify-between gap-3">
+          <a href="#cloud-home" onclick="navigateCloudSection('cloud-home'); return false;" class="flex items-center gap-3 font-bold cloud-link">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7DEC8] text-[#1D2951]"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+            <span>Cloud Computing</span>
+          </a>
+          <button type="button" aria-label="Return to welcome page" title="Return to welcome page" onclick="returnToSelector()" class="rounded-xl border border-[#E8DCE4] px-3 py-2 text-xs font-semibold cloud-link"><i class="fa-solid fa-house" aria-hidden="true"></i></button>
+        </div>
+        <nav aria-label="Cloud Computing sections" class="flex flex-nowrap gap-2 overflow-x-auto pb-1 text-xs font-semibold">
+          <a aria-label="Home" title="Home" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-home" onclick="navigateCloudSection('cloud-home'); return false;"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+          <a aria-label="Subjects" title="Subjects" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-subjects" onclick="navigateCloudSection('cloud-subjects'); return false;"><i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+          <a aria-label="Assignments" title="Assignments" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-assignments" onclick="navigateCloudSection('cloud-assignments'); return false;"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></a>
+          <a aria-label="Modules" title="Modules" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-modules" onclick="navigateCloudSection('cloud-modules'); return false;"><i class="fa-solid fa-book" aria-hidden="true"></i></a>
+          <a aria-label="Lab experiments" title="Lab experiments" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-labs" onclick="navigateCloudSection('cloud-labs'); return false;"><i class="fa-solid fa-flask" aria-hidden="true"></i></a>
+          <a aria-label="Tools" title="Tools" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-tools" onclick="navigateCloudSection('cloud-tools'); return false;"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></a>
+          <a aria-label="Resources" title="Resources" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-resources" onclick="navigateCloudSection('cloud-resources'); return false;"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></a>
+          <a aria-label="Hackathons" title="Hackathons" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-hackathons" onclick="navigateCloudSection('cloud-hackathons'); return false;"><i class="fa-solid fa-code" aria-hidden="true"></i></a>
+          <a aria-label="Projects" title="Projects" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-projects" onclick="navigateCloudSection('cloud-projects'); return false;"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></a>
+          <a aria-label="Skill learn" title="Skill learn" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-skill-learn" onclick="navigateCloudSection('cloud-skill-learn'); return false;"><i class="fa-solid fa-certificate" aria-hidden="true"></i></a>
+          <a aria-label="Careers" title="Careers" class="cloud-link whitespace-nowrap rounded-lg px-3 py-2 hover:bg-[#E7DEC8]" href="#cloud-careers" onclick="navigateCloudSection('cloud-careers'); return false;"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="mx-auto grid min-w-0 max-w-7xl gap-6 px-4 py-6 sm:py-8 lg:grid-cols-[230px_minmax(0,1fr)]">
+      <aside class="cloud-card h-fit min-w-0 rounded-2xl p-3 lg:sticky lg:top-24" aria-label="Cloud Computing features">
+        <p class="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Learning features</p>
+        <nav id="cloudFeatureNav" class="cloud-feature-nav min-w-0 gap-1" aria-label="Cloud Computing features">
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-home" aria-current="page" onclick="navigateCloudSection('cloud-home')"><i class="fa-solid fa-house mr-3 w-4" aria-hidden="true"></i>Overview</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-subjects" onclick="navigateCloudSection('cloud-subjects')"><i class="fa-solid fa-book-open mr-3 w-4" aria-hidden="true"></i>Subjects</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-modules" onclick="navigateCloudSection('cloud-modules')"><i class="fa-solid fa-book mr-3 w-4" aria-hidden="true"></i>Modules</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-assignments" onclick="navigateCloudSection('cloud-assignments')"><i class="fa-solid fa-file-pen mr-3 w-4" aria-hidden="true"></i>Assignments</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-labs" onclick="navigateCloudSection('cloud-labs')"><i class="fa-solid fa-flask mr-3 w-4" aria-hidden="true"></i>Lab experiments</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-tools" onclick="navigateCloudSection('cloud-tools')"><i class="fa-solid fa-toolbox mr-3 w-4" aria-hidden="true"></i>Tools</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-resources" onclick="navigateCloudSection('cloud-resources')"><i class="fa-solid fa-folder-open mr-3 w-4" aria-hidden="true"></i>Resources</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-hackathons" onclick="navigateCloudSection('cloud-hackathons')"><i class="fa-solid fa-code mr-3 w-4" aria-hidden="true"></i>Hackathons</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-projects" onclick="navigateCloudSection('cloud-projects')"><i class="fa-solid fa-diagram-project mr-3 w-4" aria-hidden="true"></i>Projects</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-skill-learn" onclick="navigateCloudSection('cloud-skill-learn')"><i class="fa-solid fa-certificate mr-3 w-4" aria-hidden="true"></i>Skill learn</button>
+          <button type="button" class="cloud-feature-link rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#E7DEC8]" data-cloud-target="cloud-careers" onclick="navigateCloudSection('cloud-careers')"><i class="fa-solid fa-briefcase mr-3 w-4" aria-hidden="true"></i>Careers</button>
+        </nav>
+      </aside>
+      <main class="min-w-0 space-y-6 py-1">
+      <section id="cloud-home" class="cloud-section active">
+        <div class="grid overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1D2951] via-[#28345B] to-[#45503F] text-[#F5F5DC] shadow-xl lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div class="p-7 sm:p-10">
+            <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#E7DEC8]">Your learning space</p>
+            <h1 class="mt-4 text-4xl font-black leading-tight sm:text-5xl">Cloud Computing</h1>
+            <p class="mt-4 max-w-xl text-sm leading-7 text-[#E7DEC8] sm:text-base">Learn cloud foundations, build practical skills, and keep your modules, labs, and resources organized in one place.</p>
+            <button type="button" onclick="navigateCloudSection('cloud-modules')" class="cloud-primary mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold">Explore modules <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+          <img src="./assets/cloud-computing-hero.png" alt="Cloud computing network connected to the digital world" class="h-56 w-full object-cover sm:h-72 lg:h-full"/>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="cloud-card rounded-2xl p-4 text-center"><span id="cloudModulesCount" class="block text-2xl font-black">5</span><span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Modules</span></div>
+          <div class="cloud-card rounded-2xl p-4 text-center"><span id="cloudMaterialsCount" class="block text-2xl font-black">0</span><span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Materials</span></div>
+          <div class="cloud-card rounded-2xl p-4 text-center"><span id="cloudAssignmentsCount" class="block text-2xl font-black">0</span><span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Assignments</span></div>
+          <div class="cloud-card rounded-2xl p-4 text-center"><span id="cloudLabsCount" class="block text-2xl font-black">0</span><span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Lab experiments</span></div>
+        </div>
+      </section>
+
+      <section id="cloud-subjects" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#52623B]">Cloud foundations</p><h2 class="mt-2 text-2xl font-bold">Subjects</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-4"><h3 class="font-bold">Cloud Architecture</h3><p class="mt-2 text-sm text-slate-600">Design resilient, scalable cloud systems.</p></article>
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-4"><h3 class="font-bold">Infrastructure & Networking</h3><p class="mt-2 text-sm text-slate-600">Explore compute, storage, virtual networks, and infrastructure as code.</p></article>
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-4"><h3 class="font-bold">Cloud Security</h3><p class="mt-2 text-sm text-slate-600">Practice identity, access, governance, and secure operations.</p></article>
+        </div>
+      </section>
+
+      <section id="cloud-modules" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#52623B]">Your learning space</p>
+          <h2 class="mt-2 text-2xl font-bold">Modules</h2>
+          <p class="mt-2 text-sm text-slate-600">Create your own modules, then upload and organize materials for each one.</p>
+        </div>
+        <form class="mb-5 grid gap-3 rounded-2xl bg-[#F5F5DC] p-4 sm:grid-cols-[1fr_1.5fr_auto]" onsubmit="addCloudModule(event)">
+          <label class="text-xs font-semibold">Module title<input name="title" type="text" maxlength="80" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm" placeholder="e.g. AWS Fundamentals"/></label>
+          <label class="text-xs font-semibold">Description<input name="description" type="text" maxlength="180" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm" placeholder="What will you learn?"/></label>
+          <button type="submit" class="cloud-primary self-end rounded-xl px-4 py-2 text-sm font-bold"><i class="fa-solid fa-plus mr-2" aria-hidden="true"></i>Add module</button>
+        </form>
+        <p id="cloudModuleCreateStatus" class="mb-4 text-sm text-slate-600" role="status" aria-live="polite"></p>
+        <div class="grid items-start gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <nav id="cloudModuleList" class="space-y-2" aria-label="Cloud Computing modules"></nav>
+          <div id="cloudModuleDetail" class="min-w-0 rounded-2xl border border-[#E2DCCB] bg-white p-4 sm:p-5">
+            <p id="cloudModuleNumber" class="text-[10px] font-bold uppercase tracking-widest text-[#52623B]"></p>
+            <h3 id="cloudModuleTitle" class="mt-2 text-xl font-bold text-[#1D2951]"></h3>
+            <p id="cloudModuleDescription" class="mt-2 text-sm leading-6 text-slate-600"></p>
+            <form class="cloud-upload-form mt-5 grid gap-3 rounded-2xl bg-[#F5F5DC] p-4 sm:grid-cols-2" onsubmit="uploadCloudFile(event,'module')">
+              <input id="cloudModuleUploadTarget" name="module" type="hidden"/>
+              <label class="text-xs font-semibold sm:col-span-2">Material title<input name="title" type="text" maxlength="100" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm" placeholder="Lecture notes"/></label>
+              <label class="text-xs font-semibold sm:col-span-2">Choose a file<input name="file" type="file" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label>
+              <button type="submit" class="cloud-primary rounded-xl px-4 py-2 text-sm font-bold sm:col-span-2"><i class="fa-solid fa-upload mr-2" aria-hidden="true"></i>Upload material to this module</button>
+            </form>
+            <p id="cloudModuleStatus" class="mt-3 text-sm text-slate-600" role="status" aria-live="polite"></p>
+            <div class="mt-5 border-t border-[#E2DCCB] pt-4">
+              <h4 class="text-sm font-bold text-[#1D2951]">Module materials</h4>
+              <div id="cloudModuleFiles" class="mt-3 grid gap-3 sm:grid-cols-2"></div>
+            </div>
+          </div>
+        </div>
+        <div id="cloudLegacyModuleArchive" class="mt-6 hidden border-t border-[#E2DCCB] pt-5">
+          <h3 class="text-sm font-bold text-[#1D2951]">Previously uploaded module materials</h3>
+          <p class="mt-1 text-xs text-slate-600">Materials uploaded before custom modules were introduced are kept here.</p>
+          <div id="cloudLegacyModuleFiles" class="mt-3 grid gap-3 sm:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <section id="cloud-tools" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Cloud Tools</h2><p class="mt-2 text-sm text-slate-600">Open official cloud platforms and hands-on consoles.</p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="https://aws.amazon.com/console/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-4 font-bold hover:border-[#1D2951]"><i class="fa-brands fa-aws mr-2"></i>Amazon Web Services</a>
+          <a href="https://portal.azure.com/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-4 font-bold hover:border-[#1D2951]"><i class="fa-brands fa-microsoft mr-2"></i>Microsoft Azure</a>
+          <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-4 font-bold hover:border-[#1D2951]"><i class="fa-brands fa-google mr-2"></i>Google Cloud</a>
+          <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-4 font-bold hover:border-[#1D2951]"><i class="fa-brands fa-docker mr-2"></i>Docker</a>
+          <a href="https://www.terraform.io/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-4 font-bold hover:border-[#1D2951]"><i class="fa-solid fa-cubes mr-2"></i>Terraform</a>
+        </div>
+      </section>
+      <section id="cloud-hackathons" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-2xl font-bold">Hackathons</h2><p class="mt-2 text-sm text-slate-600">Track cloud events and add your own hackathon opportunities.</p></div><button type="button" onclick="openSkillItemModal('hackathon','cloud')" class="cloud-primary rounded-xl px-4 py-2 text-sm font-bold"><i class="fa-solid fa-plus mr-2"></i>Add hackathon</button></div>
+        <div id="cloudHackathonsList" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+      <section id="cloud-projects" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-2xl font-bold">Projects</h2><p class="mt-2 text-sm text-slate-600">Keep your cloud portfolio links and project notes in this browser.</p></div><button type="button" onclick="openSkillItemModal('project','cloud')" class="cloud-primary rounded-xl px-4 py-2 text-sm font-bold"><i class="fa-solid fa-plus mr-2"></i>Add project</button></div>
+        <div id="cloudProjectsList" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+      <section id="cloud-skill-learn" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Skill Learn & Certifications</h2><p class="mt-2 text-sm text-slate-600">Start practical cloud learning paths and prepare for provider certifications.</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <a href="https://aws.amazon.com/training/learn-about/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">AWS Skill Builder</h3><p class="mt-2 text-sm text-slate-600">Hands-on learning plans, labs, and certification preparation.</p></a>
+          <a href="https://learn.microsoft.com/training/azure/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">Microsoft Learn: Azure</h3><p class="mt-2 text-sm text-slate-600">Interactive modules and practical Azure learning paths.</p></a>
+          <a href="https://cloud.google.com/learn/training" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">Google Cloud Training</h3><p class="mt-2 text-sm text-slate-600">Build cloud skills with training and hands-on labs.</p></a>
+          <a href="https://www.cncf.io/training/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">Cloud Native Training</h3><p class="mt-2 text-sm text-slate-600">Learn containers, Kubernetes, and cloud-native tools.</p></a>
+        </div>
+        <h3 class="mt-8 text-lg font-bold">Video lessons</h3>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="https://www.youtube.com/@amazonwebservices" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">AWS training videos <span class="mt-1 block text-xs font-normal text-slate-600">Cloud basics, architecture, and certification preparation.</span></a>
+          <a href="https://www.youtube.com/@MicrosoftAzure" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">Microsoft Azure videos <span class="mt-1 block text-xs font-normal text-slate-600">Azure services, demos, and learning sessions.</span></a>
+          <a href="https://www.youtube.com/@GoogleCloudTech" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">Google Cloud videos <span class="mt-1 block text-xs font-normal text-slate-600">Cloud infrastructure, data, and platform tutorials.</span></a>
+        </div>
+        <h3 class="mt-8 text-lg font-bold">Presentation and study resources</h3>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <a href="https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-overview/aws-overview.pdf" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">AWS Cloud Overview — presentation-style guide <span class="mt-1 block text-xs font-normal text-slate-600">Open the cloud concepts and core services overview PDF.</span></a>
+          <a href="https://learn.microsoft.com/en-us/training/paths/azure-fundamentals-describe-cloud-concepts/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">Azure Fundamentals — study slides and learning path <span class="mt-1 block text-xs font-normal text-slate-600">Learn cloud concepts, service types, and deployment models.</span></a>
+          <a href="https://www.slideshare.net/search/slideshow?searchfrom=header&q=cloud%20computing%20architecture" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">Cloud Architecture PowerPoint decks <span class="mt-1 block text-xs font-normal text-slate-600">Browse presentation decks; check the author and license before reusing.</span></a>
+        </div>
+      </section>
+      <section id="cloud-careers" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Cloud Careers & Placement Preparation</h2><p class="mt-2 text-sm text-slate-600">Build the foundations, practical portfolio, and interview skills employers look for. Requirements vary by employer; a degree is not a substitute for demonstrated hands-on ability.</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">Cloud Support / Associate Engineer</h3><p class="mt-2 text-sm text-slate-600">Troubleshoot cloud services, access, networking, and customer incidents.</p><p class="mt-3 text-xs font-semibold">Prepare: Linux · TCP/IP · DNS · IAM · one provider’s core services · clear incident notes</p></article>
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">Cloud Engineer</h3><p class="mt-2 text-sm text-slate-600">Build and maintain reliable cloud infrastructure, automation, and deployments.</p><p class="mt-3 text-xs font-semibold">Prepare: Linux · networking · AWS/Azure/GCP · scripting · Terraform · monitoring</p></article>
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">DevOps / Platform Engineer</h3><p class="mt-2 text-sm text-slate-600">Automate delivery pipelines, observability, and infrastructure operations.</p><p class="mt-3 text-xs font-semibold">Prepare: Git · CI/CD · Docker · Kubernetes basics · IaC · logs and metrics</p></article>
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">Cloud Security Analyst</h3><p class="mt-2 text-sm text-slate-600">Review identity, configurations, security events, and cloud risks.</p><p class="mt-3 text-xs font-semibold">Prepare: IAM · least privilege · networking · logging · threat basics · security fundamentals</p></article>
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">Cloud Data Engineer</h3><p class="mt-2 text-sm text-slate-600">Develop reliable data pipelines and analytics services on cloud platforms.</p><p class="mt-3 text-xs font-semibold">Prepare: SQL · Python · data modeling · storage · ETL · one cloud data platform</p></article>
+          <article class="rounded-2xl border border-[#E2DCCB] bg-white p-5"><h3 class="font-bold">Cloud Architect</h3><p class="mt-2 text-sm text-slate-600">Design secure, scalable systems and guide cloud adoption. Usually an experienced role.</p><p class="mt-3 text-xs font-semibold">Prepare: architecture · security · resilience · governance · cost management · real deployments</p></article>
+        </div>
+        <div class="mt-6 grid gap-4 lg:grid-cols-2">
+          <article class="rounded-2xl bg-[#F5F5DC] p-5"><h3 class="font-bold">Placement-ready checklist</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700"><li>Learn Linux, networking, Git, and scripting fundamentals.</li><li>Choose AWS, Azure, or Google Cloud; deploy a small, documented project.</li><li>Show infrastructure-as-code, access controls, monitoring, and cost awareness in your portfolio.</li><li>Practice troubleshooting scenarios, cloud fundamentals, and behavioral interview answers.</li><li>Keep a concise resume, GitHub README, and project diagrams ready to share.</li></ul></article>
+          <article class="rounded-2xl bg-[#F5F5DC] p-5"><h3 class="font-bold">Find internships and entry-level roles</h3><p class="mt-2 text-sm text-slate-600">Search current listings and verify each role’s location, eligibility, and experience requirements.</p><div class="mt-4 flex flex-wrap gap-4 text-sm font-bold"><a class="underline" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/jobs/search/?keywords=cloud%20engineer">Cloud jobs</a><a class="underline" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/jobs/search/?keywords=cloud%20intern">Cloud internships</a><a class="underline" target="_blank" rel="noopener noreferrer" href="https://www.amazon.jobs/en/search?base_query=cloud%20intern">AWS internships</a></div></article>
+        </div>
+      </section>
+      <section id="cloud-assignments" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Cloud Computing Assignments</h2><p class="mt-2 text-sm text-slate-600">Upload assignment briefs and supporting files. Cloud files are stored separately from Data Science.</p>
+        <form class="cloud-upload-form mt-5 grid gap-3 sm:grid-cols-2" onsubmit="uploadCloudFile(event,'assignment')"><label class="text-xs font-semibold">Assignment title<input name="title" type="text" maxlength="100" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><label class="text-xs font-semibold">Description<input name="description" type="text" maxlength="240" class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><label class="text-xs font-semibold sm:col-span-2">Assignment file<input name="file" type="file" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><button type="submit" class="cloud-primary rounded-xl px-4 py-2 text-sm font-bold sm:col-span-2"><i class="fa-solid fa-upload mr-2" aria-hidden="true"></i>Upload assignment</button></form>
+        <div id="cloudAssignmentsList" class="cloud-upload-list mt-5 grid gap-4 sm:grid-cols-2"></div>
+      </section>
+      <section id="cloud-labs" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Cloud Computing Lab Experiments</h2><p class="mt-2 text-sm text-slate-600">Keep lab instructions, reports, and experiment files together.</p>
+        <form class="cloud-upload-form mt-5 grid gap-3 sm:grid-cols-2" onsubmit="uploadCloudFile(event,'lab')"><label class="text-xs font-semibold">Experiment title<input name="title" type="text" maxlength="100" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><label class="text-xs font-semibold">Description<input name="description" type="text" maxlength="240" class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><label class="text-xs font-semibold sm:col-span-2">Experiment file<input name="file" type="file" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><button type="submit" class="cloud-primary rounded-xl px-4 py-2 text-sm font-bold sm:col-span-2"><i class="fa-solid fa-upload mr-2" aria-hidden="true"></i>Upload lab experiment</button></form>
+        <div id="cloudLabsList" class="cloud-upload-list mt-5 grid gap-4 sm:grid-cols-2"></div>
+      </section>
+      <section id="cloud-resources" class="cloud-section cloud-card rounded-3xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Cloud Computing Resources</h2><p class="mt-2 text-sm text-slate-600">Official provider documentation and learning materials for this subject.</p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="https://docs.aws.amazon.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">AWS Documentation <span class="mt-1 block text-xs font-normal text-slate-600">Service guides, tutorials, and architecture references.</span></a>
+          <a href="https://learn.microsoft.com/azure/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">Microsoft Azure Documentation <span class="mt-1 block text-xs font-normal text-slate-600">Azure concepts, product docs, and quickstarts.</span></a>
+          <a href="https://cloud.google.com/docs" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">Google Cloud Documentation <span class="mt-1 block text-xs font-normal text-slate-600">Official product documentation and tutorials.</span></a>
+          <a href="https://aws.amazon.com/architecture/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">AWS Architecture Center <span class="mt-1 block text-xs font-normal text-slate-600">Reference architectures, diagrams, and whitepapers.</span></a>
+          <a href="https://learn.microsoft.com/en-us/azure/architecture/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">Azure Architecture Center <span class="mt-1 block text-xs font-normal text-slate-600">Architecture patterns and cloud design guidance.</span></a>
+          <a href="https://cloud.google.com/architecture" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E2DCCB] bg-white p-4 text-sm font-bold">Google Cloud Architecture Center <span class="mt-1 block text-xs font-normal text-slate-600">Design guides, reference architectures, and examples.</span></a>
+        </div>
+        <form class="cloud-upload-form mt-5 grid gap-3 sm:grid-cols-2" onsubmit="uploadCloudFile(event,'resource')"><label class="text-xs font-semibold">Resource title<input name="title" type="text" maxlength="100" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><label class="text-xs font-semibold">Description<input name="description" type="text" maxlength="240" class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><label class="text-xs font-semibold sm:col-span-2">Resource file<input name="file" type="file" required class="mt-1 block w-full rounded-lg border border-[#D5CFBA] bg-white px-3 py-2 text-sm"/></label><button type="submit" class="cloud-primary rounded-xl px-4 py-2 text-sm font-bold sm:col-span-2"><i class="fa-solid fa-upload mr-2" aria-hidden="true"></i>Upload resource</button></form>
+        <div id="cloudResourcesList" class="cloud-upload-list mt-5 grid gap-4 sm:grid-cols-2"></div>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2"><a class="rounded-2xl border border-[#E2DCCB] bg-white p-5 font-bold hover:border-[#1D2951]" target="_blank" rel="noopener" href="https://docs.aws.amazon.com/">AWS Documentation <i class="fa-solid fa-arrow-up-right-from-square float-right"></i></a><a class="rounded-2xl border border-[#E2DCCB] bg-white p-5 font-bold hover:border-[#1D2951]" target="_blank" rel="noopener" href="https://learn.microsoft.com/azure/">Microsoft Learn – Azure <i class="fa-solid fa-arrow-up-right-from-square float-right"></i></a></div>
+      </section>
+      </main>
+    </div>
+  </div>
+
+  <main id="skillHubPages" class="mx-auto hidden max-w-7xl px-4 pb-12 pt-6">
+    <section id="skill-certifications" class="skill-page" data-skill-page>
+      <div class="rounded-3xl bg-[#30283A] p-6 text-white sm:p-8"><p class="text-xs font-bold uppercase tracking-widest text-[#F5E5A9]">Certification hub</p><h1 class="mt-2 text-3xl font-black">Certifications</h1><p class="mt-2 text-sm text-[#EDE2EF]">Search verified certification domains and track completed credentials.</p><input id="certSearch" oninput="filterCertifications()" type="search" placeholder="Search certifications" class="mt-5 w-full rounded-xl px-4 py-3 text-sm text-[#30283A] outline-none sm:w-96" /></div>
+      <div id="certFilters" class="mt-5 flex flex-wrap gap-2"></div><div id="certGrid" class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      <div class="mt-8 rounded-3xl border border-[#EDE2EF] bg-white p-6">
+        <h2 class="text-xl font-black text-[#30283A]">Learn Data Science: videos and presentation decks</h2>
+        <p class="mt-2 text-sm text-slate-600">Open curated lessons and slide-deck collections to study Python, statistics, SQL, and machine learning.</p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="https://www.youtube.com/@statquest" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#EDE2EF] p-4 text-sm font-bold text-[#30283A]">StatQuest — statistics & machine learning <span class="mt-1 block text-xs font-normal text-slate-600">Visual explanations of statistics, ML, and neural networks.</span></a>
+          <a href="https://www.youtube.com/@freecodecamp" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#EDE2EF] p-4 text-sm font-bold text-[#30283A]">freeCodeCamp — full-length tutorials <span class="mt-1 block text-xs font-normal text-slate-600">Long-form Python, SQL, data analysis, and machine-learning courses.</span></a>
+          <a href="https://www.youtube.com/@Kaggle" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#EDE2EF] p-4 text-sm font-bold text-[#30283A]">Kaggle — datasets & practical lessons <span class="mt-1 block text-xs font-normal text-slate-600">Learn through notebooks, competitions, and community sessions.</span></a>
+          <a href="https://www.slideshare.net/search/slideshow?searchfrom=header&q=data%20science%20machine%20learning" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#EDE2EF] p-4 text-sm font-bold text-[#30283A]">Data Science & ML PowerPoint decks <span class="mt-1 block text-xs font-normal text-slate-600">Browse presentation decks; check the author and license before reusing.</span></a>
+          <a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#EDE2EF] p-4 text-sm font-bold text-[#30283A]">An Introduction to Statistical Learning <span class="mt-1 block text-xs font-normal text-slate-600">Free textbook, labs, and course materials from the authors.</span></a>
+          <a href="https://cs229.stanford.edu/main_notes.pdf" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#EDE2EF] p-4 text-sm font-bold text-[#30283A]">Stanford CS229 — machine learning notes <span class="mt-1 block text-xs font-normal text-slate-600">Downloadable lecture notes for supervised and unsupervised learning.</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="skill-careers" class="skill-page" data-skill-page>
+      <div class="rounded-3xl bg-[#30283A] p-6 text-white sm:p-8"><p class="text-xs font-bold uppercase tracking-widest text-[#F5E5A9]">Career and internship portal</p><h1 class="mt-2 text-3xl font-black">Careers & Placement Preparation</h1><p class="mt-2 max-w-3xl text-sm leading-6 text-[#EDE2EF]">Explore role-specific skills and build evidence through projects. Hiring requirements vary by employer; no course or certificate guarantees a placement.</p></div><div id="careerGrid" class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+    <section id="skill-hackathons" class="skill-page" data-skill-page>
+      <div class="flex flex-col justify-between gap-4 rounded-3xl bg-[#30283A] p-6 text-white sm:flex-row sm:items-center sm:p-8"><div><p class="text-xs font-bold uppercase tracking-widest text-[#F5E5A9]">Events and challenges</p><h1 class="mt-2 text-3xl font-black">Hackathons</h1></div><button type="button" onclick="openSkillItemModal('hackathon','skillsphere')" class="rounded-xl bg-[#F5E5A9] px-5 py-3 text-sm font-bold text-[#30283A]"><i class="fa-solid fa-plus mr-2"></i>Add Hackathon</button></div><div id="skillHackathonGrid" class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+    <section id="skill-projects" class="skill-page" data-skill-page>
+      <div class="flex flex-col justify-between gap-4 rounded-3xl bg-[#30283A] p-6 text-white sm:flex-row sm:items-center sm:p-8"><div><p class="text-xs font-bold uppercase tracking-widest text-[#F5E5A9]">Project portfolio</p><h1 class="mt-2 text-3xl font-black">Projects</h1></div><button onclick="openSkillProjectModal()" class="rounded-xl bg-[#F5E5A9] px-5 py-3 text-sm font-bold text-[#30283A]">Add Project</button></div><div id="skillProjectGrid" class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <div id="skillItemModal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-[#171525]/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="skillItemModalTitle">
+    <form onsubmit="saveSkillItem(event)" class="w-full max-w-lg space-y-4 rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between"><h2 id="skillItemModalTitle" class="text-xl font-black text-[#30283A]">Add item</h2><button type="button" onclick="closeSkillItemModal()" aria-label="Close dialog" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div>
+      <label class="block text-sm font-semibold text-slate-700"><span id="skillItemNameLabel">Title</span><input id="skillItemName" maxlength="100" required class="mt-1 block w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" /></label>
+      <label class="block text-sm font-semibold text-slate-700"><span id="skillItemCategoryLabel">Category</span><input id="skillItemCategory" maxlength="100" class="mt-1 block w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" /></label>
+      <label class="block text-sm font-semibold text-slate-700"><span id="skillItemDetailLabel">Details</span><input id="skillItemDetail" maxlength="160" class="mt-1 block w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" /></label>
+      <label class="block text-sm font-semibold text-slate-700">Description<textarea id="skillItemDescription" maxlength="500" rows="3" class="mt-1 block w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"></textarea></label>
+      <label class="block text-sm font-semibold text-slate-700">Website or project URL<input id="skillItemUrl" type="url" maxlength="500" placeholder="https://" class="mt-1 block w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" /></label>
+      <p id="skillItemStatus" class="text-sm text-rose-700" role="status" aria-live="polite"></p>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeSkillItemModal()" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold">Cancel</button><button type="submit" class="rounded-xl bg-[#30283A] px-4 py-2 text-sm font-bold text-white">Save</button></div>
+    </form>
+  </div>
+
+  <div id="dataScienceApp" hidden>
   <!-- ================= 1. FIXED TOP HEADER ================= -->
   <header class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#1E3A5F]/20 100 shadow-sm h-16 transition-all">
     <div class="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
@@ -155,6 +518,7 @@
           <p class="text-[10px] sm:text-xs text-[#1E3A5F] font-medium">Academic Library & Student Portfolio</p>
         </div>
       </div>
+      <button type="button" onclick="showSkillHome()" aria-label="Return to welcome page" title="Return to welcome page" class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1E3A5F]/20 bg-white text-[#1E3A5F] shadow-sm transition hover:bg-sky-50"><i class="fa-solid fa-house" aria-hidden="true"></i></button>
 
     </div>
   </header>
@@ -199,10 +563,15 @@
             <span class="inline-block px-4 py-1.5 bg-[#FFF2BA]/15 text-[#FFF2BA] rounded-full text-xs font-semibold tracking-wide uppercase mb-4 border border-[#FFF2BA]/30 backdrop-blur">🎓 Welcome to Your Learning Hub</span>
             <h2 class="text-3xl sm:text-5xl font-black tracking-tight mb-3 leading-tight">DATA SCIENCE<br/>DIGITAL LIBRARY</h2>
             <p class="text-[#FFF8D9] text-sm sm:text-base leading-relaxed mb-7 font-light">Master cutting-edge tools, hands-on lab work, and comprehensive course materials. Build your data science expertise in one beautiful, organized workspace.</p>
-            <button onclick="navigateToPage('modules')" class="bg-[#FFF2BA] text-[#1E3A5F] hover:bg-white px-6 py-3 rounded-xl font-bold text-sm transition shadow-lg hover:shadow-xl flex items-center space-x-2 group">
-              <span>Explore Modules & Tools</span>
-              <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
-            </button>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="navigateToPage('modules')" class="bg-[#FFF2BA] text-[#1E3A5F] hover:bg-white px-6 py-3 rounded-xl font-bold text-sm transition shadow-lg hover:shadow-xl flex items-center space-x-2 group">
+                <span>Explore Modules & Tools</span>
+                <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+              </button>
+              <button type="button" onclick="navigateToPage('projects')" class="border border-[#FFF2BA]/50 bg-white/10 px-5 py-3 rounded-xl font-bold text-sm text-white transition hover:bg-white/20 flex items-center gap-2">
+                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Open Projects</span>
+              </button>
+            </div>
           </div>
           <div class="relative">
             <img src="./assets/data-science-library.png" alt="Open digital library with data science analytics" class="h-44 sm:h-60 w-full rounded-3xl object-cover object-center ring-2 ring-[#FFF2BA]/20 shadow-2xl"/>
@@ -228,11 +597,11 @@
           <span id="cntAssignments" class="text-2xl font-bold text-[#1E3A5F]">0</span>
           <span class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">Assignments</span>
         </div>
-        <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition">
+        <button type="button" onclick="navigateToPage('projects')" aria-label="Open Projects portfolio" class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition">
           <div class="w-10 h-10 rounded-xl bg-[#FFF2BA] text-[#1E3A5F] flex items-center justify-center mb-2"><i class="fa-solid fa-code-branch text-lg"></i></div>
           <span id="cntProjects" class="text-2xl font-bold text-[#1E3A5F]">0</span>
           <span class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">Projects</span>
-        </div>
+        </button>
         <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition">
           <div class="w-10 h-10 rounded-xl bg-[#FFF2BA] text-[#1E3A5F] flex items-center justify-center mb-2"><i class="fa-solid fa-toolbox text-lg"></i></div>
           <span id="cntTools" class="text-2xl font-bold text-[#1E3A5F]">0</span>
@@ -501,14 +870,14 @@
   <!-- ================= FLOATING BOTTOM NAVIGATION BAR ================= -->
   <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 glass-nav rounded-full px-3 py-2 border border-[#1E3A5F]/20 100 max-w-[95vw] sm:max-w-max">
     <ul class="flex items-center space-x-1 sm:space-x-2 text-[11px] font-medium">
-      <li><a href="#home" class="nav-btn active bg-gradient-to-r from-[#1E3A5F] to-[#2D5A8C] text-white px-3 py-2 rounded-full flex items-center space-x-1.5 transition"><i class="fa-solid fa-house"></i><span class="hidden md:inline">Home</span></a></li>
-      <li><a href="#modules" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center space-x-1.5 transition"><i class="fa-solid fa-book"></i><span class="hidden md:inline">Modules</span></a></li>
-      <li><a href="#labs" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center space-x-1.5 transition"><i class="fa-solid fa-flask"></i><span class="hidden md:inline">Labs</span></a></li>
-      <li><a href="#assignments" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center space-x-1.5 transition"><i class="fa-solid fa-file-signature"></i><span class="hidden md:inline">Assignments</span></a></li>
-      <li><a href="#projects" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center space-x-1.5 transition"><i class="fa-solid fa-code-branch"></i><span class="hidden md:inline">Projects</span></a></li>
-      <li><a href="#tools" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center space-x-1.5 transition"><i class="fa-solid fa-toolbox"></i><span class="hidden md:inline">Tools</span></a></li>
-      <li><a href="#resources" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center space-x-1.5 transition"><i class="fa-solid fa-folder-open"></i><span class="hidden md:inline">Resources</span></a></li>
-      <li><a href="#profile" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center space-x-1.5 transition"><i class="fa-solid fa-user"></i><span class="hidden md:inline">Profile</span></a></li>
+      <li><a href="#home" aria-label="Home" title="Home" class="nav-btn active bg-gradient-to-r from-[#1E3A5F] to-[#2D5A8C] text-white px-3 py-2 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-house" aria-hidden="true"></i></a></li>
+      <li><a href="#modules" aria-label="Modules" title="Modules" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-book" aria-hidden="true"></i></a></li>
+      <li><a href="#labs" aria-label="Labs" title="Labs" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-flask" aria-hidden="true"></i></a></li>
+      <li><a href="#assignments" aria-label="Assignments" title="Assignments" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></a></li>
+      <li><a href="#projects" aria-label="Projects" title="Projects" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></a></li>
+      <li><a href="#tools" aria-label="Tools" title="Tools" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></a></li>
+      <li><a href="#resources" aria-label="Resources" title="Resources" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></a></li>
+      <li><a href="#profile" aria-label="Profile" title="Profile" class="nav-btn text-slate-600 hover:text-[#1E3A5F] hover:bg-sky-50 px-3 py-2 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-user" aria-hidden="true"></i></a></li>
     </ul>
   </nav>
 
@@ -862,6 +1231,7 @@
       <a id="pdfViewerDownload" class="hidden mt-3 text-center text-xs font-semibold text-[#1E3A5F] hover:text-[#1E3A5F]">Download PDF instead</a>
     </div>
   </div>
+  </div>
 
   <!-- ================= JAVASCRIPT APP LOGIC ================= -->
   <script>
@@ -964,12 +1334,724 @@
     };
     let activeModuleIndex = 0;
     let activeToolIndex = 0;
+    const cloudDatabaseName = 'skillsphere-cloud-library';
+    const cloudModulesStorageKey = 'skillsphere_cloud_modules';
+    let cloudModules = [];
+    let cloudModulesStorageAvailable = true;
+    let cloudFiles = [];
+    let activeCloudModuleIndex = 0;
+    let activeExperience = 'selector';
+
+    function openExperience(experience) {
+      const selector = document.getElementById('experienceSelector');
+      const cloudSite = document.getElementById('cloudSite');
+      const dataScienceApp = document.getElementById('dataScienceApp');
+      const skillHub = document.getElementById('skillHubPages');
+      activeExperience = experience;
+      selector.hidden = true;
+      skillHub.classList.add('hidden');
+      cloudSite.classList.toggle('hidden', experience !== 'cloud');
+      dataScienceApp.hidden = experience !== 'data-science';
+      document.body.classList.toggle('cloud-active', experience === 'cloud');
+      document.body.classList.toggle('data-science-active', experience === 'data-science');
+      document.body.classList.toggle('pb-28', experience !== 'cloud');
+      document.body.classList.toggle('pt-20', experience !== 'cloud');
+      document.title = experience === 'cloud' ? 'Cloud Computing | SkillSphere' : 'Data Science | SkillSphere';
+      closeMobileMenu();
+      if (experience === 'data-science') {
+        navigateToPage('home');
+      } else if (experience === 'cloud') {
+        navigateCloudSection('cloud-home');
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function showSkillHome() {
+      activeExperience = 'selector';
+      document.getElementById('experienceSelector').hidden = false;
+      document.getElementById('cloudSite').classList.add('hidden');
+      document.getElementById('dataScienceApp').hidden = true;
+      document.getElementById('skillHubPages').classList.add('hidden');
+      document.body.classList.remove('cloud-active', 'data-science-active');
+      document.body.classList.add('pb-28');
+      document.body.classList.add('pt-20');
+      document.title = 'SkillSphere – Your Academic Learning Universe';
+      if (window.location.hash) history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToSelector() { showSkillHome(); }
+
+    function openDataPage(pageId) {
+      openExperience('data-science');
+      navigateToPage(pageId);
+      if (window.location.hash !== `#${pageId}`) window.location.hash = pageId;
+    }
+
+    function showDataProfile() {
+      openDataPage('profile');
+    }
+
+    function openCloudPage(sectionId) {
+      openExperience('cloud');
+      setTimeout(() => navigateCloudSection(sectionId), 40);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileSkillsphereMenu');
+      const button = document.getElementById('mobileMenuButton');
+      const open = menu.classList.toggle('open');
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function openSubjectsMenu() {
+      if (window.matchMedia('(min-width: 768px)').matches) {
+        const button = document.querySelector('#desktopSkillsphereNav .skillsphere-menu-item > button');
+        if (button && button.getAttribute('aria-expanded') !== 'true') toggleSkillMenu(button);
+      } else {
+        const menu = document.getElementById('mobileSkillsphereMenu');
+        if (!menu.classList.contains('open')) toggleMobileMenu();
+        const subjects = menu.querySelector('details');
+        if (subjects) subjects.open = true;
+      }
+    }
+
+    function toggleSkillMenu(button) {
+      const menu = button.parentElement;
+      const opening = !menu.classList.contains('open');
+      Array.from(menu.parentElement.children).forEach(sibling => {
+        if (sibling === menu) return;
+        sibling.classList.remove('open');
+        const siblingButton = sibling.querySelector(':scope > button');
+        if (siblingButton) siblingButton.setAttribute('aria-expanded', 'false');
+      });
+      menu.classList.toggle('open', opening);
+      button.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileSkillsphereMenu');
+      const button = document.getElementById('mobileMenuButton');
+      menu.classList.remove('open');
+      menu.querySelectorAll('details').forEach(item => { item.open = false; });
+      button.setAttribute('aria-expanded', 'false');
+    }
+
+    function showSkillPage(pageName) {
+      document.getElementById('experienceSelector').hidden = true;
+      document.getElementById('cloudSite').classList.add('hidden');
+      document.getElementById('dataScienceApp').hidden = true;
+      document.body.classList.remove('cloud-active', 'data-science-active');
+      document.body.classList.add('pb-28');
+      document.body.classList.add('pt-20');
+      const hub = document.getElementById('skillHubPages');
+      hub.classList.remove('hidden');
+      document.querySelectorAll('[data-skill-page]').forEach(page => page.classList.toggle('active', page.id === `skill-${pageName}`));
+      document.title = `${pageName.charAt(0).toUpperCase() + pageName.slice(1)} | SkillSphere`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      closeMobileMenu();
+    }
+
+    function navigateCloudSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (!section || !section.classList.contains('cloud-section')) return;
+      document.querySelectorAll('#cloudSite .cloud-section').forEach(item => {
+        item.classList.toggle('active', item === section);
+      });
+      document.querySelectorAll('#cloudFeatureNav [data-cloud-target]').forEach(button => {
+        if (button.dataset.cloudTarget === sectionId) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('#cloudSite .cloud-nav a[href^="#cloud-"]').forEach(link => {
+        if (link.getAttribute('href') === `#${sectionId}`) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const skillCertifications = [
+      { name: 'Data Science Professional Certificate', provider: 'IBM', domain: 'Data Science', level: 'Intermediate', skills: 'Python, SQL, data analysis, visualization', url: 'https://www.coursera.org/professional-certificates/ibm-data-science' },
+      { name: 'AWS Certified Cloud Practitioner', provider: 'Amazon Web Services', domain: 'Cloud Computing', level: 'Foundational', skills: 'Cloud concepts, AWS core services, security, billing', url: 'https://aws.amazon.com/certification/certified-cloud-practitioner/' },
+      { name: 'Microsoft Certified: Azure Fundamentals', provider: 'Microsoft', domain: 'Cloud Computing', level: 'Foundational', skills: 'Azure fundamentals, cloud concepts, governance', url: 'https://learn.microsoft.com/credentials/certifications/azure-fundamentals/' },
+      { name: 'Google Data Analytics Professional Certificate', provider: 'Google', domain: 'Data Analytics', level: 'Beginner', skills: 'Spreadsheets, SQL, Tableau, R', url: 'https://www.coursera.org/professional-certificates/google-data-analytics' },
+      { name: 'Machine Learning Specialization', provider: 'DeepLearning.AI', domain: 'AI and Machine Learning', level: 'Intermediate', skills: 'Regression, neural networks, supervised learning', url: 'https://www.coursera.org/specializations/machine-learning-introduction' },
+      { name: 'Python for Everybody', provider: 'University of Michigan', domain: 'Python Programming', level: 'Beginner', skills: 'Python syntax, data structures, web data', url: 'https://www.coursera.org/specializations/python' },
+      { name: 'Java Programming and Software Engineering', provider: 'Duke University', domain: 'Java Programming', level: 'Beginner', skills: 'Java, algorithms, software engineering', url: 'https://www.coursera.org/specializations/java-programming' },
+      { name: 'Meta Front-End Developer', provider: 'Meta', domain: 'Web Development', level: 'Intermediate', skills: 'HTML, CSS, JavaScript, React', url: 'https://www.coursera.org/professional-certificates/meta-front-end-developer' },
+      { name: 'Google Cybersecurity Certificate', provider: 'Google', domain: 'Cybersecurity', level: 'Beginner', skills: 'Risk management, security controls, incident response', url: 'https://www.coursera.org/professional-certificates/google-cybersecurity' },
+      { name: 'SQL for Data Science', provider: 'University of California, Davis', domain: 'Database and SQL', level: 'Beginner', skills: 'SQL querying, joins, analysis', url: 'https://www.coursera.org/learn/sql-for-data-science' }
+    ];
+
+    function renderSkillData() {
+      const domains = ['All', ...new Set(skillCertifications.map(item => item.domain))];
+      const certFilters = document.getElementById('certFilters');
+      if (certFilters) certFilters.innerHTML = domains.map(domain => `<button onclick="filterCertifications('${domain}', this)" class="rounded-lg border border-[#EDE2EF] bg-white px-3 py-2 text-xs font-bold text-[#30283A]">${domain}</button>`).join('');
+      filterCertifications('All');
+
+      const careers = [
+        ['Data Analyst','Analyze datasets and communicate business insights.','SQL, spreadsheets, visualization','Bachelor’s degree or relevant coursework','SQL, Tableau, Python'],
+        ['Data Scientist','Turn data into experiments, statistical models, and decision-ready insights.','Python, SQL, probability, statistics, machine learning, communication','Often a related bachelor’s degree or equivalent evidence of skills; requirements vary by employer','EDA, feature engineering, model evaluation, deployment, responsible AI'],
+        ['Machine Learning Engineer','Productionize machine learning models.','Python, ML, APIs, software engineering, MLOps','Relevant degree or strong, documented project experience; role level varies','Model serving, testing, cloud, pipelines'],
+        ['Cloud Engineer','Deploy and operate cloud infrastructure.','Networking, Linux, IaC, security','IT or computer science foundation','AWS, Azure, Terraform'],
+        ['Cloud Architect','Design secure, scalable cloud platforms.','Architecture, governance, networking','Senior cloud experience recommended','Cloud platforms, security'],
+        ['Software Developer','Build maintainable applications and services.','Programming, data structures, testing','Relevant degree or demonstrated skills','Git, APIs, testing'],
+        ['Java Developer','Create Java applications and backend services.','Java, Spring, databases','Java experience and degree/certification','Spring, SQL, Git'],
+        ['Python Developer','Develop automation, applications and data services.','Python, APIs, testing','Python projects and coursework','Django, FastAPI, Git'],
+        ['Database Administrator','Maintain reliable database systems.','SQL, backup, performance, security','Database administration knowledge','SQL, PostgreSQL, MySQL'],
+        ['Cybersecurity Analyst','Monitor and respond to security threats.','Networks, SIEM, risk, incident response','Relevant security or IT foundation','Security tools, Linux']
+      ];
+      const careerGrid = document.getElementById('careerGrid');
+      if (careerGrid) {
+        careerGrid.innerHTML = careers.map((career, index) => `<article class="skill-card rounded-2xl border border-[#EDE2EF] bg-white p-5"><span class="text-xs font-bold text-[#B784A7]">CAREER ${index + 1}</span><h2 class="mt-2 text-lg font-black text-[#30283A]">${career[0]}</h2><p class="mt-2 text-sm text-slate-600">${career[1]}</p><dl class="mt-4 space-y-2 text-xs"><div><dt class="font-bold text-[#30283A]">Required skills</dt><dd class="text-slate-600">${career[2]}</dd></div><div><dt class="font-bold text-[#30283A]">Eligibility</dt><dd class="text-slate-600">${career[3]}</dd></div><div><dt class="font-bold text-[#30283A]">Learning areas</dt><dd class="text-slate-600">${career[4]}</dd></div></dl></article>`).join('');
+        careerGrid.insertAdjacentHTML('beforeend', `
+          <article class="rounded-2xl border border-[#EDE2EF] bg-white p-5"><span class="text-xs font-bold text-[#B784A7]">INTERNSHIPS</span><h2 class="mt-2 text-lg font-black text-[#30283A]">Find an internship</h2><p class="mt-2 text-sm text-slate-600">Explore current student opportunities in data, software, and cloud roles.</p><div class="mt-4 flex flex-wrap gap-3 text-sm font-bold"><a class="text-[#30283A] underline" href="https://www.linkedin.com/jobs/search/?keywords=data%20science%20intern" target="_blank" rel="noopener">Data internships</a><a class="text-[#30283A] underline" href="https://internshala.com/internships/" target="_blank" rel="noopener">Internshala</a></div></article>
+          <article class="rounded-2xl border border-[#EDE2EF] bg-white p-5"><span class="text-xs font-bold text-[#B784A7]">DATA SCIENTIST ROADMAP</span><h2 class="mt-2 text-lg font-black text-[#30283A]">What employers commonly look for</h2><ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600"><li>Python (pandas, NumPy) and practical SQL: joins, aggregations, and window functions.</li><li>Statistics, experimental design, data cleaning, visualization, and clear communication.</li><li>Machine-learning fundamentals: baselines, leakage prevention, suitable metrics, validation, and error analysis.</li><li>Two or more end-to-end projects with reproducible code, a clear README, and an explanation of impact and limitations.</li><li>Git, basic software practices, and interview practice for SQL, Python, statistics, and case studies.</li></ul></article>
+          <article class="rounded-2xl border border-[#EDE2EF] bg-white p-5"><span class="text-xs font-bold text-[#B784A7]">PLACEMENT CHECKLIST</span><h2 class="mt-2 text-lg font-black text-[#30283A]">Build evidence, not just certificates</h2><ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600"><li>Publish a SQL analysis, a dashboard, and a complete predictive-model project.</li><li>Explain the problem, dataset, decisions, evaluation, and trade-offs for every project.</li><li>Prepare a one-page, role-focused resume and practice explaining your contribution.</li><li>Check each posting for degree, location, work authorization, and experience requirements.</li></ul></article>
+          <article class="rounded-2xl border border-[#EDE2EF] bg-white p-5"><span class="text-xs font-bold text-[#B784A7]">ENTRY-LEVEL OPPORTUNITIES</span><h2 class="mt-2 text-lg font-black text-[#30283A]">Search roles and internships</h2><p class="mt-2 text-sm text-slate-600">Try titles such as Data Analyst, Junior Data Scientist, BI Analyst, and Data Science Intern. Job titles and requirements differ across employers.</p><div class="mt-4 flex flex-wrap gap-3 text-sm font-bold"><a class="text-[#30283A] underline" href="https://www.linkedin.com/jobs/search/?keywords=junior%20data%20scientist" target="_blank" rel="noopener noreferrer">Junior data science roles</a><a class="text-[#30283A] underline" href="https://www.linkedin.com/jobs/search/?keywords=data%20science%20intern" target="_blank" rel="noopener noreferrer">Data internships</a><a class="text-[#30283A] underline" href="https://internshala.com/internships/" target="_blank" rel="noopener noreferrer">Internshala</a></div></article>
+          <article class="rounded-2xl border border-[#EDE2EF] bg-white p-5"><span class="text-xs font-bold text-[#B784A7]">CAREER ROADMAP</span><h2 class="mt-2 text-lg font-black text-[#30283A]">Cloud Computing</h2><p class="mt-2 text-sm text-slate-600">Linux and networking → cloud fundamentals → security and infrastructure → automation → hands-on deployments.</p></article>
+        `);
+      }
+
+      renderUserCollection('skillsphere_projects', 'skillProjectGrid', 'project', 'skill');
+      renderUserCollection('skillsphere_hackathons', 'skillHackathonGrid', 'hackathon', 'skill');
+
+    }
+
+    function filterCertifications(domain, button) {
+      const search = (document.getElementById('certSearch')?.value || '').toLowerCase();
+      const selected = domain || 'All';
+      if (button) {
+        document.querySelectorAll('#certFilters button').forEach(item => item.className = 'rounded-lg border border-[#EDE2EF] bg-white px-3 py-2 text-xs font-bold text-[#30283A]');
+        button.className = 'rounded-lg bg-[#30283A] px-3 py-2 text-xs font-bold text-white';
+      }
+      const completed = JSON.parse(localStorage.getItem('skillsphere_completed_certs') || '[]');
+      const filtered = skillCertifications.filter(item => (selected === 'All' || item.domain === selected) && (`${item.name} ${item.provider} ${item.domain} ${item.skills}`.toLowerCase().includes(search)));
+      const grid = document.getElementById('certGrid');
+      if (grid) grid.innerHTML = filtered.map(item => `<article class="skill-card rounded-2xl border border-[#EDE2EF] bg-white p-5"><span class="text-xs font-bold text-[#B784A7]">${item.domain}</span><h2 class="mt-2 text-lg font-black text-[#30283A]">${item.name}</h2><p class="mt-1 text-sm font-semibold text-slate-600">${item.provider}</p><p class="mt-3 text-sm text-slate-600">${item.skills}</p><div class="mt-4 flex items-center justify-between"><span class="rounded-full bg-[#EDE2EF] px-3 py-1 text-xs font-bold text-[#30283A]">${item.level}</span><span class="text-xs text-slate-500">Fee varies</span></div><div class="mt-4 flex gap-2"><a href="${item.url}" target="_blank" rel="noopener" class="rounded-lg border border-[#30283A] px-3 py-2 text-xs font-bold text-[#30283A]">View certification</a><button onclick="toggleCertification('${item.name.replace(/'/g, '')}')" class="rounded-lg bg-[#30283A] px-3 py-2 text-xs font-bold text-white">${completed.includes(item.name) ? 'Completed ✓' : 'Mark completed'}</button></div></article>`).join('');
+    }
+
+    function toggleCertification(name) {
+      const key = 'skillsphere_completed_certs';
+      let completed = JSON.parse(localStorage.getItem(key) || '[]');
+      completed = completed.includes(name) ? completed.filter(item => item !== name) : [...completed, name];
+      localStorage.setItem(key, JSON.stringify(completed));
+      filterCertifications(document.querySelector('#certFilters button.bg-\[\#30283A\]')?.textContent || 'All');
+    }
+
+    let activeSkillItemType = 'project';
+    let activeSkillItemCollection = 'skillsphere';
+
+    function openSkillProjectModal() {
+      openSkillItemModal('project', 'skillsphere');
+    }
+
+    function openSkillItemModal(type, collection) {
+      activeSkillItemType = type;
+      activeSkillItemCollection = collection;
+      const isHackathon = type === 'hackathon';
+      document.getElementById('skillItemModalTitle').textContent = `Add ${isHackathon ? 'Hackathon' : 'Project'}`;
+      document.getElementById('skillItemNameLabel').textContent = isHackathon ? 'Hackathon name' : 'Project title';
+      document.getElementById('skillItemCategoryLabel').textContent = isHackathon ? 'Organizer' : 'Technology / domain';
+      document.getElementById('skillItemDetailLabel').textContent = isHackathon ? 'Date / location' : 'Technology stack';
+      document.getElementById('skillItemStatus').textContent = '';
+      document.getElementById('skillItemModal').classList.remove('hidden');
+      document.getElementById('skillItemModal').classList.add('flex');
+      document.getElementById('skillItemName').focus();
+    }
+
+    function closeSkillItemModal() {
+      const modal = document.getElementById('skillItemModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.querySelector('form').reset();
+    }
+
+    function getSkillItemStorageKey(type, collection) {
+      if (collection === 'cloud') return type === 'hackathon' ? 'skillsphere_cloud_hackathons' : 'skillsphere_cloud_projects';
+      return type === 'hackathon' ? 'skillsphere_hackathons' : 'skillsphere_projects';
+    }
+
+    function readUserCollection(key) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || '[]');
+        if (!Array.isArray(value)) throw new TypeError(`Saved items for ${key} are not a list.`);
+        return value;
+      } catch (error) {
+        console.error(`Could not read saved items for ${key}:`, error);
+        return [];
+      }
+    }
+
+    function renderUserCollection(storageKey, containerId, type, collection) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const items = readUserCollection(storageKey);
+      container.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement('p');
+        empty.className = 'rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-500';
+        empty.textContent = `No ${type === 'project' ? 'projects' : 'hackathons'} added yet. Use the Add button to create your first entry.`;
+        container.appendChild(empty);
+        return;
+      }
+      items.forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className = collection === 'cloud'
+          ? 'rounded-2xl border border-[#E2DCCB] bg-white p-5'
+          : 'skill-card rounded-2xl border border-[#EDE2EF] bg-white p-5';
+        const category = document.createElement('span');
+        category.className = 'text-xs font-bold text-[#B784A7]';
+        category.textContent = item.category || item.domain || item.organization || (type === 'project' ? 'PROJECT' : 'HACKATHON');
+        const title = document.createElement('h3');
+        title.className = 'mt-2 text-lg font-black text-[#30283A]';
+        title.textContent = item.title || 'Untitled';
+        card.append(category, title);
+        if (item.description) {
+          const description = document.createElement('p');
+          description.className = 'mt-2 text-sm text-slate-600';
+          description.textContent = item.description;
+          card.appendChild(description);
+        }
+        const detailText = item.detail || item.stack || item.date || '';
+        if (detailText) {
+          const detail = document.createElement('p');
+          detail.className = 'mt-3 text-xs font-semibold text-slate-500';
+          detail.textContent = detailText;
+          card.appendChild(detail);
+        }
+        const actions = document.createElement('div');
+        actions.className = 'mt-4 flex items-center justify-between gap-3';
+        if (item.url) {
+          const url = getSafeExternalUrl(item.url);
+          if (url) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = collection === 'cloud' ? 'text-sm font-bold text-[#1D2951] underline' : 'text-sm font-bold text-[#30283A] underline';
+            link.textContent = type === 'project' ? 'Open project' : 'Open event';
+            actions.appendChild(link);
+          }
+        }
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'ml-auto rounded-lg px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50';
+        remove.textContent = 'Remove';
+        remove.addEventListener('click', () => {
+          const updatedItems = readUserCollection(storageKey);
+          updatedItems.splice(index, 1);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(updatedItems));
+            if (collection === 'skill') renderSkillData();
+            else renderCloudSavedItems();
+          } catch (error) {
+            console.error(`Could not remove saved item from ${storageKey}:`, error);
+            alert('This item could not be removed from browser storage.');
+          }
+        });
+        actions.appendChild(remove);
+        card.appendChild(actions);
+        container.appendChild(card);
+      });
+    }
+
+    function renderCloudSavedItems() {
+      renderUserCollection('skillsphere_cloud_hackathons', 'cloudHackathonsList', 'hackathon', 'cloud');
+      renderUserCollection('skillsphere_cloud_projects', 'cloudProjectsList', 'project', 'cloud');
+    }
+
+    function saveSkillItem(event) {
+      event.preventDefault();
+      const status = document.getElementById('skillItemStatus');
+      const title = document.getElementById('skillItemName').value.trim();
+      const category = document.getElementById('skillItemCategory').value.trim();
+      const detail = document.getElementById('skillItemDetail').value.trim();
+      const description = document.getElementById('skillItemDescription').value.trim();
+      const rawUrl = document.getElementById('skillItemUrl').value.trim();
+      const url = rawUrl ? getSafeExternalUrl(rawUrl) : '';
+      if (!title) {
+        status.textContent = 'Enter a title before saving.';
+        return;
+      }
+      if (rawUrl && !url) {
+        status.textContent = 'Enter a valid website address beginning with http:// or https://.';
+        return;
+      }
+      const storageKey = getSkillItemStorageKey(activeSkillItemType, activeSkillItemCollection);
+      const items = readUserCollection(storageKey);
+      items.push({ title, category, detail, description, url, createdAt: new Date().toISOString() });
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(items));
+      } catch (error) {
+        console.error(`Could not save item to ${storageKey}:`, error);
+        status.textContent = 'Could not save this item in browser storage. Check available storage and try again.';
+        return;
+      }
+      closeSkillItemModal();
+      if (activeSkillItemCollection === 'cloud') renderCloudSavedItems();
+      else renderSkillData();
+    }
+
+    function renderCloudModules() {
+      const list = document.getElementById('cloudModuleList');
+      list.replaceChildren();
+      const detail = document.getElementById('cloudModuleDetail');
+      const selectedModule = cloudModules[activeCloudModuleIndex];
+      detail.hidden = !selectedModule;
+      if (!selectedModule) {
+        const emptyState = document.createElement('p');
+        emptyState.className = 'rounded-xl border border-dashed border-[#D5CFBA] bg-[#FFFEFA] p-5 text-sm leading-6 text-slate-600';
+        emptyState.textContent = 'No modules yet. Use the form above to add your first module.';
+        list.appendChild(emptyState);
+        document.getElementById('cloudModuleNumber').textContent = 'No modules';
+        document.getElementById('cloudModuleTitle').textContent = '';
+        document.getElementById('cloudModuleDescription').textContent = '';
+        document.getElementById('cloudModuleUploadTarget').value = '';
+        document.getElementById('cloudModulesCount').textContent = '0';
+        return;
+      }
+      cloudModules.forEach((module, index) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'cloud-module-button rounded-xl border border-[#E2DCCB] bg-[#FFFEFA] p-3 transition hover:border-[#1D2951]';
+        item.setAttribute('aria-current', index === activeCloudModuleIndex ? 'true' : 'false');
+        item.addEventListener('click', () => selectCloudModule(index));
+        const title = document.createElement('span');
+        title.className = 'block text-sm font-bold';
+        title.textContent = `Module ${index + 1}: ${module.title}`;
+        const description = document.createElement('span');
+        description.className = 'cloud-module-description mt-1 block text-xs leading-5 text-slate-500';
+        description.textContent = module.description;
+        item.append(title, description);
+        list.appendChild(item);
+      });
+      document.getElementById('cloudModuleNumber').textContent = `Module ${activeCloudModuleIndex + 1} of ${cloudModules.length}`;
+      document.getElementById('cloudModuleTitle').textContent = selectedModule.title;
+      document.getElementById('cloudModuleDescription').textContent = selectedModule.description;
+      document.getElementById('cloudModuleUploadTarget').value = selectedModule.id;
+      document.getElementById('cloudModulesCount').textContent = String(cloudModules.length);
+    }
+
+    function addCloudModule(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const title = String(new FormData(form).get('title') || '').trim();
+      const description = String(new FormData(form).get('description') || '').trim();
+      const status = document.getElementById('cloudModuleCreateStatus');
+      if (!title || !description) {
+        status.textContent = 'Enter a module title and description.';
+        return;
+      }
+      if (cloudModules.some(module => module.title.toLowerCase() === title.toLowerCase())) {
+        status.textContent = 'A module with that title already exists.';
+        return;
+      }
+      const id = typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const updatedModules = [...cloudModules, { id, title, description }];
+      try {
+        localStorage.setItem(cloudModulesStorageKey, JSON.stringify(updatedModules));
+      } catch (error) {
+        console.error('Could not save Cloud Computing modules:', error);
+        status.textContent = 'Could not save this module in browser storage. Check available storage and try again.';
+        return;
+      }
+      cloudModules = updatedModules;
+      activeCloudModuleIndex = cloudModules.length - 1;
+      renderCloudModules();
+      form.reset();
+      status.textContent = `"${title}" was added. You can now upload materials to it.`;
+    }
+
+    function selectCloudModule(index) {
+      if (!Number.isInteger(index) || index < 0 || index >= cloudModules.length) return;
+      activeCloudModuleIndex = index;
+      renderCloudModules();
+      renderCloudLibrary();
+    }
+
+    function openCloudDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(cloudDatabaseName, 1);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains('files')) {
+            request.result.createObjectStore('files', { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Could not open Cloud Computing storage.'));
+        request.onblocked = () => reject(new Error('Cloud Computing storage is blocked by another browser tab.'));
+      });
+    }
+
+    async function readCloudFiles() {
+      const db = await openCloudDatabase();
+      try {
+        return await new Promise((resolve, reject) => {
+          const transaction = db.transaction('files', 'readonly');
+          const request = transaction.objectStore('files').getAll();
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error('Could not read Cloud Computing files.'));
+          transaction.onabort = () => reject(transaction.error || new Error('Reading Cloud Computing files was cancelled.'));
+        });
+      } finally {
+        db.close();
+      }
+    }
+
+    async function writeCloudFile(item) {
+      const db = await openCloudDatabase();
+      try {
+        await new Promise((resolve, reject) => {
+          const transaction = db.transaction('files', 'readwrite');
+          transaction.objectStore('files').put(item);
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error || new Error('Could not save this file.'));
+          transaction.onabort = () => reject(transaction.error || new Error('Saving this file was cancelled.'));
+        });
+      } finally {
+        db.close();
+      }
+    }
+
+    async function removeCloudFile(id) {
+      const db = await openCloudDatabase();
+      try {
+        await new Promise((resolve, reject) => {
+          const transaction = db.transaction('files', 'readwrite');
+          transaction.objectStore('files').delete(id);
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error || new Error('Could not remove this file.'));
+          transaction.onabort = () => reject(transaction.error || new Error('Removing this file was cancelled.'));
+        });
+      } finally {
+        db.close();
+      }
+    }
+
+    function setCloudUploadStatus(form, message) {
+      let status = form.querySelector('[data-upload-status]');
+      if (!status) {
+        status = document.createElement('p');
+        status.dataset.uploadStatus = 'true';
+        status.className = 'text-sm text-slate-600 sm:col-span-2';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        form.appendChild(status);
+      }
+      status.textContent = message;
+    }
+
+    async function uploadCloudFile(event, type) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submit = form.querySelector('button[type="submit"]');
+      const data = new FormData(form);
+      const file = data.get('file');
+      if (type === 'module' && !cloudModules[activeCloudModuleIndex]) {
+        setCloudUploadStatus(form, 'Add a module before uploading module materials.');
+        return;
+      }
+      if (!(file instanceof File) || !file.name) {
+        setCloudUploadStatus(form, 'Choose a file before uploading.');
+        return;
+      }
+      submit.disabled = true;
+      try {
+        const item = {
+          id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          type,
+          moduleId: type === 'module' ? data.get('module') : '',
+          title: String(data.get('title') || '').trim(),
+          description: String(data.get('description') || '').trim(),
+          name: file.name,
+          size: file.size,
+          mimeType: file.type || 'application/octet-stream',
+          createdAt: new Date().toISOString(),
+          blob: file
+        };
+        await writeCloudFile(item);
+        cloudFiles = await readCloudFiles();
+        renderCloudLibrary();
+        form.reset();
+        if (type === 'module') {
+          document.getElementById('cloudModuleUploadTarget').value = cloudModules[activeCloudModuleIndex].id;
+        }
+        setCloudUploadStatus(form, 'File uploaded and saved in this browser.');
+      } catch (error) {
+        console.error('Could not upload Cloud Computing file:', error);
+        setCloudUploadStatus(form, 'Upload failed. Check browser storage permissions or available space, then try again.');
+      } finally {
+        submit.disabled = false;
+      }
+    }
+
+    function createCloudFileCard(item) {
+      const card = document.createElement('article');
+      card.className = 'rounded-2xl border border-[#E2DCCB] bg-white p-4';
+      const title = document.createElement('h3');
+      title.className = 'font-bold text-[#1D2951]';
+      title.textContent = item.title || item.name;
+      const detail = document.createElement('p');
+      detail.className = 'mt-2 break-all text-xs text-slate-500';
+      detail.textContent = `${item.name} · ${(item.size / 1024).toFixed(1)} KB`;
+      card.append(title, detail);
+      if (item.description) {
+        const description = document.createElement('p');
+        description.className = 'mt-2 text-sm text-slate-600';
+        description.textContent = item.description;
+        card.appendChild(description);
+      }
+      const actions = document.createElement('div');
+      actions.className = 'mt-4 flex flex-wrap gap-2';
+      const view = document.createElement('button');
+      view.type = 'button';
+      view.className = 'cloud-primary rounded-lg px-3 py-2 text-xs font-bold';
+      view.textContent = 'View';
+      view.addEventListener('click', () => viewCloudFile(item.id));
+      const download = document.createElement('button');
+      download.type = 'button';
+      download.className = 'rounded-lg border border-[#D5CFBA] px-3 py-2 text-xs font-bold text-[#1D2951]';
+      download.textContent = 'Download';
+      download.addEventListener('click', () => downloadCloudFile(item.id));
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'ml-auto rounded-lg px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50';
+      remove.textContent = 'Delete';
+      remove.addEventListener('click', () => deleteCloudFile(item.id));
+      actions.append(view, download, remove);
+      card.appendChild(actions);
+      return card;
+    }
+
+    function renderCloudLibrary() {
+      const targets = {
+        assignment: document.getElementById('cloudAssignmentsList'),
+        lab: document.getElementById('cloudLabsList'),
+        resource: document.getElementById('cloudResourcesList'),
+        module: document.getElementById('cloudModuleFiles')
+      };
+      Object.entries(targets).forEach(([type, target]) => {
+        target.replaceChildren();
+        const selectedModule = cloudModules[activeCloudModuleIndex];
+        const files = type === 'module'
+          ? selectedModule ? cloudFiles.filter(file => file.type === type && file.moduleId === selectedModule.id) : []
+          : cloudFiles.filter(file => file.type === type);
+        files.forEach(file => target.appendChild(createCloudFileCard(file)));
+      });
+      const currentModuleIds = new Set(cloudModules.map(module => module.id));
+      const legacyFiles = cloudFiles.filter(file => file.type === 'module' && !currentModuleIds.has(file.moduleId));
+      const legacyArchive = document.getElementById('cloudLegacyModuleArchive');
+      const legacyList = document.getElementById('cloudLegacyModuleFiles');
+      legacyList.replaceChildren();
+      legacyFiles.forEach(file => legacyList.appendChild(createCloudFileCard(file)));
+      legacyArchive.classList.toggle('hidden', legacyFiles.length === 0);
+      document.getElementById('cloudMaterialsCount').textContent = String(cloudFiles.length);
+      document.getElementById('cloudAssignmentsCount').textContent = String(cloudFiles.filter(file => file.type === 'assignment').length);
+      document.getElementById('cloudLabsCount').textContent = String(cloudFiles.filter(file => file.type === 'lab').length);
+    }
+
+    async function initializeCloudLibrary() {
+      try {
+        const storedModules = localStorage.getItem(cloudModulesStorageKey);
+        if (storedModules !== null) {
+          const parsedModules = JSON.parse(storedModules);
+          if (!Array.isArray(parsedModules) || parsedModules.some(module => !module || typeof module.id !== 'string' || typeof module.title !== 'string' || typeof module.description !== 'string')) {
+            throw new Error('Saved Cloud Computing modules have an invalid format.');
+          }
+          cloudModules = parsedModules;
+        }
+      } catch (error) {
+        console.error('Could not load Cloud Computing modules:', error);
+        cloudModulesStorageAvailable = false;
+        const form = document.querySelector('#cloud-modules form');
+        form.querySelector('button[type="submit"]').disabled = true;
+        document.getElementById('cloudModuleCreateStatus').textContent = 'Module storage is unavailable or invalid in this browser; modules cannot be added until storage is available.';
+      }
+      renderCloudModules();
+      if (!cloudModulesStorageAvailable) document.querySelector('#cloud-modules form').querySelectorAll('input').forEach(input => { input.disabled = true; });
+      try {
+        cloudFiles = await readCloudFiles();
+        renderCloudLibrary();
+      } catch (error) {
+        console.error('Could not load Cloud Computing files:', error);
+        document.querySelectorAll('.cloud-upload-form').forEach(form => {
+          form.querySelector('button[type="submit"]').disabled = true;
+          setCloudUploadStatus(form, 'Cloud file storage is unavailable in this browser.');
+        });
+      }
+    }
+
+    function findCloudFile(id) {
+      return cloudFiles.find(file => file.id === id);
+    }
+
+    function viewCloudFile(id) {
+      const item = findCloudFile(id);
+      if (!item) return;
+      const url = URL.createObjectURL(item.blob);
+      const opened = window.open(url, '_blank');
+      if (!opened) {
+        URL.revokeObjectURL(url);
+        alert('Your browser blocked the preview. Use Download to open this file.');
+        return;
+      }
+      opened.opener = null;
+      window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    function downloadCloudFile(id) {
+      const item = findCloudFile(id);
+      if (!item) return;
+      const url = URL.createObjectURL(item.blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = item.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function deleteCloudFile(id) {
+      const item = findCloudFile(id);
+      if (!item || !window.confirm(`Delete "${item.name}" from this Cloud Computing library?`)) return;
+      try {
+        await removeCloudFile(id);
+        cloudFiles = cloudFiles.filter(file => file.id !== id);
+        renderCloudLibrary();
+      } catch (error) {
+        console.error('Could not delete Cloud Computing file:', error);
+        alert('The file could not be deleted. Check browser storage permissions and try again.');
+      }
+    }
 
     // Initialize Application
     window.addEventListener('DOMContentLoaded', async () => {
       await loadState();
+      await initializeCloudLibrary();
       renderAll();
+      renderSkillData();
+      renderCloudSavedItems();
       renderActivePage();
+      document.addEventListener('click', event => {
+        if (event.target.closest('.skillsphere-menu-item')) return;
+        document.querySelectorAll('.skillsphere-menu-item.open, .skillsphere-subject.open').forEach(menu => {
+          menu.classList.remove('open');
+          const button = menu.querySelector(':scope > button');
+          if (button) button.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          document.querySelectorAll('.skillsphere-menu-item.open, .skillsphere-subject.open').forEach(menu => {
+            menu.classList.remove('open');
+            const button = menu.querySelector(':scope > button');
+            if (button) button.setAttribute('aria-expanded', 'false');
+          });
+          closeMobileMenu();
+        }
+      });
     });
     window.addEventListener('hashchange', renderActivePage);
 
@@ -1561,8 +2643,10 @@
         resources: 'Resources',
         profile: 'Profile'
       };
-      document.title = activePage === 'home' ? 'DATA SCIENCE DIGITAL LIBRARY' : `${pageTitles[activePage]} | DATA SCIENCE DIGITAL LIBRARY`;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (activeExperience === 'data-science') {
+        document.title = activePage === 'home' ? 'DATA SCIENCE DIGITAL LIBRARY' : `${pageTitles[activePage]} | DATA SCIENCE DIGITAL LIBRARY`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     // Helper: Convert File to Base64
