@@ -156,6 +156,13 @@
     #experienceSelector > div { animation: landing-enter .75s ease both; }
     .skill-page.active { animation: landing-enter .32s ease both; }
     #experienceSelector > div { position: relative; z-index: 1; }
+    #experienceSelector {
+      width: 100vw;
+      height: 100vh;
+      background-image: linear-gradient(90deg, rgba(3, 15, 60, .88), rgba(3, 15, 60, .58) 58%, rgba(3, 15, 60, .18)), url('./assets/welcome-background.png');
+      background-position: center;
+      background-size: cover;
+    }
     @keyframes landing-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     .cloud-upload-list:empty::after { content: "No files uploaded yet."; display: block; grid-column: 1 / -1; padding: 1.25rem; border: 1px dashed #D5CFBA; border-radius: 1rem; color: #64748b; text-align: center; font-size: .875rem; }
     @media (max-width: 767px) {
@@ -222,7 +229,7 @@
   <header id="skillsphereHeader" class="fixed inset-x-0 top-0 z-[90] h-16 text-white">
     <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4">
       <button type="button" onclick="showSkillHome()" class="flex items-center gap-3 text-left">
-        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5E5A9]/40 bg-[#B784A7] text-[#30283A] shadow"><i class="fa-solid fa-graduation-cap"></i></span>
+        <img src="./assets/library-mark.png" alt="" class="h-10 w-10 rounded-xl border border-[#F5E5A9]/40 object-cover shadow"/>
         <span><span class="block text-sm font-black tracking-wide">SkillSphere</span><span class="hidden text-[10px] text-[#F5E5A9] sm:block">Your Academic Learning Universe</span></span>
       </button>
       <nav id="desktopSkillsphereNav" class="hidden h-full items-center gap-2 md:flex" aria-label="Main navigation">
@@ -250,9 +257,9 @@
     </div>
   </header>
 
-  <section id="experienceSelector" class="fixed inset-0 z-[40] overflow-y-auto bg-[#FFF9F7] px-4 pb-12 pt-24" aria-labelledby="selectorTitle">
-    <div class="mx-auto max-w-7xl">
-    <div class="relative flex min-h-[calc(100vh-11rem)] items-center overflow-hidden rounded-[2rem] bg-[#030F3C] bg-cover bg-center px-6 py-10 text-white shadow-2xl sm:px-10 sm:py-14" style="background-image: linear-gradient(90deg, rgba(3, 15, 60, .94), rgba(3, 15, 60, .72) 58%, rgba(3, 15, 60, .24)), url('./assets/welcome-background.png')">
+  <section id="experienceSelector" class="fixed inset-0 z-[40] overflow-y-auto px-4 pt-16 text-white" aria-labelledby="selectorTitle">
+    <div class="mx-auto flex min-h-full max-w-7xl items-center">
+    <div class="relative flex min-h-[calc(100vh-4rem)] w-full items-center px-2 py-10 sm:px-10 sm:py-14">
       <div class="relative z-10 max-w-3xl">
         <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#F5E5A9]">Academic learning universe</p>
         <h1 id="selectorTitle" class="mt-3 text-4xl font-black tracking-tight sm:text-6xl">Welcome to <span class="text-[#B784A7]">SkillSphere</span></h1>
@@ -540,8 +547,8 @@
           <div class="glass-card rounded-3xl p-5 shadow-sm" aria-labelledby="collegeIdHeading">
             <div class="flex items-center justify-between gap-2 mb-3">
               <div>
-                <h3 id="collegeIdHeading" class="text-sm font-bold text-slate-900">College ID card</h3>
-                <p class="text-[11px] text-slate-500">Upload an ID card image. It will be stored in this browser.</p>
+                <h3 id="collegeIdHeading" class="text-sm font-bold text-slate-900">Student ID card</h3>
+                <p class="text-[11px] text-slate-500">Your college identification</p>
               </div>
             </div>
             <div id="collegeIdPreview" class="min-h-36 rounded-2xl border-2 border-dashed border-[#FFF2BA] bg-gradient-to-br from-[#FFF2BA]/10 to-transparent flex items-center justify-center overflow-hidden">
@@ -726,8 +733,8 @@
     <section id="assignments" class="app-page space-y-6">
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Assignments Tracker</h2>
-          <p class="text-xs text-slate-500">Academic tasks, due dates, and solution uploads.</p>
+          <h2 class="text-xl font-bold text-slate-900">Course Materials & Assignments</h2>
+          <p class="text-xs text-slate-500">Open the Data Science module PDFs or manage your assignment deadlines.</p>
         </div>
         <button onclick="openModal('addAssignmentModal')" class="bg-gradient-to-r from-[#1E3A5F] to-[#2D5A8C] hover:shadow-lg text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-md flex items-center space-x-2 transition">
           <i class="fa-solid fa-plus"></i><span>Add Assignment</span>
@@ -813,20 +820,17 @@
     <section id="profile" class="app-page bg-white border border-[#1E3A5F]/20 100 rounded-3xl p-6 sm:p-8 shadow-sm">
       <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 pb-6 border-b border-slate-100">
         <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 text-center sm:text-left">
-          <img id="profileAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Student Profile" class="w-24 h-24 rounded-2xl object-cover ring-4 ring-sky-100 shadow-md"/>
+          <img id="profileAvatar" src="./assets/student-profile.png" alt="Mandem Harshitha" class="w-24 h-24 rounded-2xl object-cover ring-4 ring-sky-100 shadow-md"/>
           <div>
-            <h2 id="profName" class="text-2xl font-bold text-slate-900">Alex Rivera</h2>
-            <p id="profRegNo" class="text-sm font-mono text-[#1E3A5F] font-semibold mb-2">Registration No: DS-2024-8841</p>
+            <h2 id="profName" class="text-2xl font-bold text-slate-900">MANDEM HARSHITHA</h2>
+            <p id="profRegNo" class="text-sm font-mono text-[#1E3A5F] font-semibold mb-2">Registration No: 24102A030144</p>
             <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-              <span id="profDept" class="px-2.5 py-1 bg-sky-50 text-[#1E3A5F] text-[11px] font-medium rounded-lg">Dept. of Data Science</span>
-              <span id="profSec" class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[11px] font-medium rounded-lg">Section: B</span>
+              <span id="profDept" class="px-2.5 py-1 bg-sky-50 text-[#1E3A5F] text-[11px] font-medium rounded-lg">Department: Data Science</span>
+              <span id="profSec" class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[11px] font-medium rounded-lg">Section: 3</span>
             </div>
           </div>
         </div>
 
-        <button onclick="openEditProfile()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-sm flex items-center space-x-2 transition">
-          <i class="fa-solid fa-user-pen"></i><span>Edit Profile</span>
-        </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 pt-6 items-start">
@@ -851,8 +855,11 @@
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="space-y-3 text-xs">
-              <p><strong class="text-slate-500">Current Subject / Focus:</strong> <span id="profSubject" class="text-slate-800 font-medium">Advanced Neural Networks & Analytics</span></p>
-              <p><strong class="text-slate-500">Faculty Supervisor:</strong> <span id="profSupervisor" class="text-slate-800 font-medium">Dr. Eleanor Vance, Ph.D.</span></p>
+              <p><strong class="text-slate-500">Subject Focus:</strong> <span id="profSubject" class="text-slate-800 font-medium">Data Science</span></p>
+              <p><strong class="text-slate-500">Faculty Name:</strong> <span id="profSupervisor" class="text-slate-800 font-medium">S.Bosu Babu</span></p>
+              <p><strong class="text-slate-500">GitHub Profile:</strong> <a id="profileGithubText" href="https://harshitham859.github.io/Profile" target="_blank" rel="noopener noreferrer" class="font-medium text-[#1E3A5F] underline">harshitham859.github.io/Profile</a></p>
+              <p><strong class="text-slate-500">LinkedIn Profile:</strong> <span id="profileLinkedinText" class="font-medium text-slate-800">Harshitha Mandem</span></p>
+              <p><strong class="text-slate-500">Email Address:</strong> <a id="profileEmailText" href="mailto:harshitha859@gmail.com" class="font-medium text-[#1E3A5F] underline">harshitha859@gmail.com</a></p>
             </div>
 
             <div class="flex items-center justify-start md:justify-end space-x-3">
@@ -1127,64 +1134,6 @@
     </div>
   </div>
 
-  <!-- Edit Profile Modal -->
-  <div id="editProfileModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#1E3A5F]/20 100 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-sm font-bold text-slate-900">Edit Academic Profile</h3>
-        <button onclick="closeModal('editProfileModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <form onsubmit="saveProfile(event)" class="space-y-3 text-xs">
-        <div>
-          <label class="block font-medium mb-1">Full Name</label>
-          <input type="text" id="epName" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-        </div>
-        <div>
-          <label class="block font-medium mb-1">Registration Number</label>
-          <input type="text" id="epRegNo" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-        </div>
-        <div>
-          <label class="block font-medium mb-1">Department</label>
-          <input type="text" id="epDept" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-medium mb-1">Section</label>
-            <input type="text" id="epSec" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-          </div>
-          <div>
-            <label class="block font-medium mb-1">Subject Focus</label>
-            <input type="text" id="epSubject" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-          </div>
-        </div>
-        <div>
-          <label class="block font-medium mb-1">Faculty Supervisor</label>
-          <input type="text" id="epSupervisor" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-        </div>
-        <div>
-          <label class="block font-medium mb-1">GitHub Profile Link</label>
-          <input type="url" id="epGithub" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-        </div>
-        <div>
-          <label class="block font-medium mb-1">LinkedIn Profile Link</label>
-          <input type="url" id="epLinkedin" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-        </div>
-        <div>
-          <label class="block font-medium mb-1">Email Address</label>
-          <input type="email" id="epEmail" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1E3A5F]/20 500"/>
-        </div>
-        <div>
-          <label class="block font-medium mb-1">Upload New Avatar Photo</label>
-          <input type="file" id="epAvatarFile" accept="image/*" class="w-full text-slate-500 text-xs"/>
-        </div>
-        <div class="pt-2 flex justify-end space-x-2">
-          <button type="button" onclick="closeModal('editProfileModal')" class="px-4 py-2 border border-slate-200 rounded-lg text-slate-600">Cancel</button>
-          <button type="submit" class="px-4 py-2 bg-gradient-to-r from-[#1E3A5F] to-[#2D5A8C] hover:shadow-lg text-white rounded-lg font-semibold">Save Profile</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- Upload Module Doc Modal -->
   <div id="uploadModuleDocModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#1E3A5F]/20 100">
@@ -1254,27 +1203,32 @@
       { name: 'Tab-delimited File', file: 'tab_limited_file.py' }
     ];
     const defaultModules = [
-      { title: 'Data Science Skills, Tools and Data Analysis', code: 'Module 1', instructor: '', desc: 'Build core data science foundations, tools, and analysis workflows.', docs: [] },
-      { title: 'Data Extraction', code: 'Module 2', instructor: '', desc: 'Learn how to gather, clean, and prepare raw data for analysis.', docs: [] },
-      { title: 'Data Visualization', code: 'Module 3', instructor: '', desc: 'Present insights through effective charts, dashboards, and storytelling.', docs: [] },
+      { title: 'Data Science Skills, Tools and Data Analysis', code: 'Module 1', instructor: '', desc: 'Build core data science foundations, tools, and analysis workflows.', docs: [{ name: 'DS Module 1.pdf', file: { name: 'data-science-module-1.pdf', type: 'application/pdf', url: './assets/data-science-module-1.pdf' } }] },
+      { title: 'Data Extraction', code: 'Module 2', instructor: '', desc: 'Learn how to gather, clean, and prepare raw data for analysis.', docs: [{ name: 'DS Module 2.pdf', file: { name: 'data-science-module-2.pdf', type: 'application/pdf', url: './assets/data-science-module-2.pdf' } }] },
+      { title: 'Data Visualization', code: 'Module 3', instructor: '', desc: 'Present insights through effective charts, dashboards, and storytelling.', docs: [{ name: 'DS Module 3.pdf', file: { name: 'data-science-module-3.pdf', type: 'application/pdf', url: './assets/data-science-module-3.pdf' } }] },
       { title: 'Statistical Thinking', code: 'Module 4', instructor: '', desc: 'Apply statistical reasoning to interpret patterns, uncertainty, and evidence.', docs: [] },
       { title: 'Dimensionality Reduction', code: 'Module 5', instructor: '', desc: 'Reduce feature complexity while preserving the most useful information.', docs: [] }
     ];
+    const defaultModuleMaterials = defaultModules.slice(0, 3).map(module => ({
+      title: module.code,
+      name: module.docs[0].name,
+      url: module.docs[0].file.url
+    }));
 
     // App State Management via LocalStorage
     let state = {
       profile: {
-        name: 'Alex Rivera',
-        regNo: 'DS-2024-8841',
-        dept: 'Dept. of Data Science',
-        section: 'B',
-        subject: 'Advanced Neural Networks & Analytics',
-        supervisor: 'Dr. Eleanor Vance, Ph.D.',
-        github: 'https://github.com',
-        linkedin: 'https://linkedin.com',
-        email: 'alex.rivera@university.edu',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150',
-        logo: 'https://via.placeholder.com/40/4D0E13/FFFFFF?text=DS'
+        name: 'MANDEM HARSHITHA',
+        regNo: '24102A030144',
+        dept: 'Data Science',
+        section: '3',
+        subject: 'Data Science',
+        supervisor: 'S.Bosu Babu',
+        github: 'https://harshitham859.github.io/Profile',
+        linkedin: 'Harshitha Mandem',
+        email: 'harshitha859@gmail.com',
+        avatar: './assets/student-profile.png',
+        logo: './assets/library-mark.png'
       },
       modules: defaultModules.map(module => ({ ...module, docs: module.docs || [] })),
       labs: [],
@@ -2029,6 +1983,7 @@
     // Initialize Application
     window.addEventListener('DOMContentLoaded', async () => {
       await loadState();
+      addDefaultModuleMaterials();
       await initializeCloudLibrary();
       renderAll();
       renderSkillData();
@@ -2074,7 +2029,7 @@
           request.onerror = () => reject(request.error);
         });
         if (saved) {
-          state = { ...defaults, ...saved, profile: { ...defaults.profile, ...(saved.profile || {}) } };
+          state = { ...defaults, ...saved, profile: { ...(saved.profile || {}), ...defaults.profile } };
           if (!state.modules || !state.modules.length) {
             state.modules = defaultModules.map(module => ({ ...module, docs: module.docs || [] }));
           }
@@ -2096,7 +2051,7 @@
           const legacy = localStorage.getItem('ds_library_data');
           if (legacy) {
             const legacyState = JSON.parse(legacy);
-            state = { ...defaults, ...legacyState, profile: { ...defaults.profile, ...(legacyState.profile || {}) } };
+            state = { ...defaults, ...legacyState, profile: { ...(legacyState.profile || {}), ...defaults.profile } };
             if (!state.modules || !state.modules.length) {
               state.modules = defaultModules.map(module => ({ ...module, docs: module.docs || [] }));
             }
@@ -2117,7 +2072,7 @@
           const legacy = localStorage.getItem('ds_library_data');
           if (legacy) {
             const legacyState = JSON.parse(legacy);
-            state = { ...defaults, ...legacyState, profile: { ...defaults.profile, ...(legacyState.profile || {}) } };
+            state = { ...defaults, ...legacyState, profile: { ...(legacyState.profile || {}), ...defaults.profile } };
             if (!state.modules || !state.modules.length) {
               state.modules = defaultModules.map(module => ({ ...module, docs: module.docs || [] }));
             }
@@ -2127,6 +2082,18 @@
           alert('Your saved library data could not be loaded. Check browser storage permissions.');
         }
       }
+    }
+
+    function addDefaultModuleMaterials() {
+      state.modules = state.modules.map(module => {
+        const preset = defaultModules.find(item => item.code === module.code);
+        if (!preset) return module;
+        const docs = [...(preset.docs || [])];
+        for (const doc of module.docs || []) {
+          if (!docs.some(item => item.name === doc.name)) docs.push(doc);
+        }
+        return { ...preset, ...module, docs };
+      });
     }
 
     function persistState(db) {
@@ -2177,21 +2144,6 @@
     // Modal Handlers
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
-    }
-
-    function openEditProfile() {
-      const profile = state.profile;
-      document.getElementById('epName').value = profile.name || '';
-      document.getElementById('epRegNo').value = profile.regNo || '';
-      document.getElementById('epDept').value = profile.dept || '';
-      document.getElementById('epSec').value = profile.section || '';
-      document.getElementById('epSubject').value = profile.subject || '';
-      document.getElementById('epSupervisor').value = profile.supervisor || '';
-      document.getElementById('epGithub').value = profile.github || '';
-      document.getElementById('epLinkedin').value = profile.linkedin || '';
-      document.getElementById('epEmail').value = profile.email || '';
-      document.getElementById('epAvatarFile').value = '';
-      openModal('editProfileModal');
     }
 
     function closeModal(id) {
@@ -2581,7 +2533,9 @@
     }
 
     function viewModuleDocument(moduleIndex, documentIndex) {
-      viewFile(state.modules[moduleIndex].docs[documentIndex].file);
+      const file = state.modules[moduleIndex].docs[documentIndex].file;
+      if (file.url) window.open(file.url, '_blank', 'noopener');
+      else viewFile(file);
     }
 
     function viewProjectDocument(projectIndex, fileIndex) {
@@ -2693,12 +2647,17 @@
       document.getElementById('profileAvatar').src = state.profile.avatar;
       document.getElementById('profName').innerText = state.profile.name;
       document.getElementById('profRegNo').innerText = 'Registration No: ' + state.profile.regNo;
-      document.getElementById('profDept').innerText = state.profile.dept;
+      document.getElementById('profDept').innerText = 'Department: ' + state.profile.dept;
       document.getElementById('profSec').innerText = 'Section: ' + state.profile.section;
       document.getElementById('profSubject').innerText = state.profile.subject;
       document.getElementById('profSupervisor').innerText = state.profile.supervisor;
       document.getElementById('linkGithub').href = getSafeExternalUrl(state.profile.github) || '#';
-      document.getElementById('linkLinkedin').href = getSafeExternalUrl(state.profile.linkedin) || '#';
+      document.getElementById('profileGithubText').href = getSafeExternalUrl(state.profile.github) || '#';
+      document.getElementById('profileGithubText').textContent = state.profile.github.replace(/^https?:\/\//, '');
+      document.getElementById('profileLinkedinText').textContent = state.profile.linkedin;
+      document.getElementById('profileEmailText').href = 'mailto:' + state.profile.email;
+      document.getElementById('profileEmailText').textContent = state.profile.email;
+      document.getElementById('linkLinkedin').href = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(state.profile.linkedin)}`;
       document.getElementById('linkEmail').href = 'mailto:' + (state.profile.email || '');
 
       // Counters
@@ -2759,10 +2718,17 @@
 
       // Assignments Render
       const aGrid = document.getElementById('assignmentsGrid');
+      aGrid.innerHTML = defaultModuleMaterials.map(material => `
+        <article class="bg-white border border-[#1E3A5F]/20 rounded-2xl p-5 shadow-sm space-y-3">
+          <span class="inline-flex rounded-lg bg-[#FFF2BA]/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#1E3A5F]">Data Science</span>
+          <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(material.title)}</h3>
+          <p class="text-xs text-slate-500">${escapeHtml(material.name)}</p>
+          <a href="${escapeHtml(material.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#1E3A5F] to-[#2D5A8C] px-4 py-2 text-xs font-semibold text-white"><i class="fa-regular fa-file-pdf"></i>Open module PDF</a>
+        </article>`).join('');
       if (state.assignments.length === 0) {
-        aGrid.innerHTML = getEmptyStateHTML('No Assignments Tracked', 'Organize coursework submissions and due dates.', 'Add Assignment', 'addAssignmentModal');
+        aGrid.insertAdjacentHTML('beforeend', '<p class="col-span-full text-xs text-slate-500">No assignments tracked yet. Use Add Assignment to create one.</p>');
       } else {
-        aGrid.innerHTML = state.assignments.map((a, idx) => `
+        aGrid.insertAdjacentHTML('beforeend', state.assignments.map((a, idx) => `
           <div class="bg-white border border-[#1E3A5F]/20 100 p-5 rounded-2xl shadow-sm space-y-3">
             <div class="flex justify-between items-start">
               <div>
@@ -2786,7 +2752,7 @@
               </div>
             ` : ''}
           </div>
-        `).join('');
+        `).join(''));
       }
 
       // Projects Render
@@ -2848,7 +2814,7 @@
             <span class="library-list-meta block mt-1 text-[10px] ${idx === activeModuleIndex ? 'text-white/70' : 'text-slate-500'}">${escapeHtml(module.code)} · ${(module.docs || []).length} file${(module.docs || []).length === 1 ? '' : 's'}</span>
           </button>
           ${(module.docs || []).length ? `<div class="px-2 pb-2 space-y-1">${module.docs.map((doc, docIndex) => `
-            <button type="button" onclick="viewModuleDocument(${idx}, ${docIndex})" class="w-full rounded-lg px-2 py-1.5 text-left text-[10px] text-slate-600 hover:bg-sky-50 truncate" title="Open ${escapeHtml(doc.name)}"><i class="fa-regular fa-file-lines mr-1.5 text-[#1E3A5F]"></i>${escapeHtml(doc.name)}</button>
+            ${doc.file.url ? `<a href="${escapeHtml(doc.file.url)}" target="_blank" rel="noopener noreferrer" class="block w-full truncate rounded-lg px-2 py-1.5 text-left text-[10px] text-slate-600 hover:bg-sky-50" title="Open ${escapeHtml(doc.name)}"><i class="fa-regular fa-file-lines mr-1.5 text-[#1E3A5F]"></i>${escapeHtml(doc.name)}</a>` : `<button type="button" onclick="viewModuleDocument(${idx}, ${docIndex})" class="w-full rounded-lg px-2 py-1.5 text-left text-[10px] text-slate-600 hover:bg-sky-50 truncate" title="Open ${escapeHtml(doc.name)}"><i class="fa-regular fa-file-lines mr-1.5 text-[#1E3A5F]"></i>${escapeHtml(doc.name)}</button>`}
           `).join('')}</div>` : ''}
         </div>
       `).join('') : `<div class="rounded-xl bg-white/70 p-4 text-center"><p class="text-xs font-semibold">No modules available</p></div>`;
@@ -2872,8 +2838,8 @@
           </div>
           ${(module.docs || []).length ? `<div class="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-100 bg-white">${module.docs.map((doc, docIndex) => `
             <div class="flex flex-wrap items-center justify-between gap-3 p-3">
-              <button type="button" onclick="viewModuleDocument(${activeModuleIndex}, ${docIndex})" class="min-w-0 flex-1 text-left text-xs font-semibold text-[#1E3A5F] hover:underline"><i class="fa-regular ${isPdfFile(doc.file) ? 'fa-file-pdf' : 'fa-file-lines'} mr-2 text-[#1E3A5F]"></i>${escapeHtml(doc.name)}</button>
-                  <div class="flex items-center gap-3 text-xs">${isPdfFile(doc.file) ? `<button type="button" onclick="viewModuleDocument(${activeModuleIndex}, ${docIndex})" class="font-semibold text-[#1E3A5F] hover:underline"><i class="fa-solid fa-book-open mr-1"></i>Open flipbook</button>` : ''}<a href="${doc.file.data}" download="${escapeHtml(doc.file.name)}" class="text-[#1E3A5F] hover:underline">Download</a></div>
+              ${doc.file.url ? `<a href="${escapeHtml(doc.file.url)}" target="_blank" rel="noopener noreferrer" class="min-w-0 flex-1 text-left text-xs font-semibold text-[#1E3A5F] hover:underline"><i class="fa-regular fa-file-pdf mr-2 text-[#1E3A5F]"></i>${escapeHtml(doc.name)}</a>` : `<button type="button" onclick="viewModuleDocument(${activeModuleIndex}, ${docIndex})" class="min-w-0 flex-1 text-left text-xs font-semibold text-[#1E3A5F] hover:underline"><i class="fa-regular ${isPdfFile(doc.file) ? 'fa-file-pdf' : 'fa-file-lines'} mr-2 text-[#1E3A5F]"></i>${escapeHtml(doc.name)}</button>`}
+                  <div class="flex items-center gap-3 text-xs">${isPdfFile(doc.file) ? (doc.file.url ? `<a href="${escapeHtml(doc.file.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1E3A5F] hover:underline"><i class="fa-solid fa-book-open mr-1"></i>Open PDF</a>` : `<button type="button" onclick="viewModuleDocument(${activeModuleIndex}, ${docIndex})" class="font-semibold text-[#1E3A5F] hover:underline"><i class="fa-solid fa-book-open mr-1"></i>Open flipbook</button>`) : ''}<a href="${escapeHtml(doc.file.url || doc.file.data)}" ${doc.file.url ? 'target="_blank" rel="noopener noreferrer"' : `download="${escapeHtml(doc.file.name)}"`} class="text-[#1E3A5F] hover:underline">Download</a></div>
             </div>
           `).join('')}</div>` : `<p class="mt-3 rounded-xl border border-dashed border-[#1E3A5F]/20 200 bg-white/70 p-5 text-center text-xs text-slate-500">No uploaded materials for this module.</p>`}
         </article>`;
@@ -3102,17 +3068,10 @@
     function renderCollegeId() {
       const preview = document.getElementById('collegeIdPreview');
       preview.replaceChildren();
-      if (!state.collegeId || !(state.collegeId.type || '').startsWith('image/')) {
-        preview.innerHTML = `<div class="px-4 py-8 text-center text-slate-400">
-          <i class="fa-regular fa-id-card text-3xl"></i>
-          <p class="mt-2 text-xs">Your ID card image will appear here</p>
-        </div>`;
-        return;
-      }
       const image = document.createElement('img');
-      image.src = state.collegeId.data;
-      image.alt = 'Uploaded college ID card';
-      image.className = 'max-h-52 w-full object-contain';
+      image.src = './assets/student-id-card.jpeg';
+      image.alt = 'Student ID card for Mandem Harshitha';
+      image.className = 'max-h-80 w-full object-contain';
       preview.appendChild(image);
     }
 
@@ -3433,31 +3392,6 @@
       saveState();
     }
 
-    async function saveProfile(e) {
-      e.preventDefault();
-      const updatedProfile = {
-        ...state.profile,
-        name: document.getElementById('epName').value,
-        regNo: document.getElementById('epRegNo').value,
-        dept: document.getElementById('epDept').value,
-        section: document.getElementById('epSec').value,
-        subject: document.getElementById('epSubject').value,
-        supervisor: document.getElementById('epSupervisor').value,
-        github: document.getElementById('epGithub').value,
-        linkedin: document.getElementById('epLinkedin').value,
-        email: document.getElementById('epEmail').value
-      };
-
-      const avatarFile = document.getElementById('epAvatarFile').files[0];
-      if(avatarFile) {
-        const res = await fileToBase64(avatarFile);
-        updatedProfile.avatar = res.data;
-      }
-
-      state.profile = updatedProfile;
-      logActivity('Updated Academic Profile Details');
-      if (await saveState()) closeModal('editProfileModal');
-    }
   </script>
 </body>
 </html>
